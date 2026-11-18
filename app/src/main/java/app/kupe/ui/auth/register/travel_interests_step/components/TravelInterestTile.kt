@@ -1,4 +1,4 @@
-package app.kupe.ui.register.travel_interests_step.components
+package app.kupe.ui.auth.register.travel_interests_step.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -26,7 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.kupe.ui.register.TravelInterestUi
+import app.kupe.ui.auth.TravelInterestUi
 import app.kupe.ui.theme.Coral
 import app.kupe.ui.theme.FieldSurface
 
@@ -35,7 +35,7 @@ private val TileLabelHeight = 34.dp
 
 @Composable
 fun TravelInterestTile(
-    interest: TravelInterestUi,
+    interest: app.kupe.ui.auth.TravelInterestUi,
     selected: Boolean,
     enabled: Boolean,
     onToggle: () -> Unit,
@@ -44,7 +44,7 @@ fun TravelInterestTile(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(TileHeight)
+            .height(_root_ide_package_.app.kupe.ui.auth.register.travel_interests_step.components.TileHeight)
             .alpha(if (enabled) 1f else 0.45f)
             .clip(shape)
             .background(if (selected) Coral else FieldSurface)
@@ -62,7 +62,7 @@ fun TravelInterestTile(
                 )
             }
         }
-        Box(Modifier.fillMaxWidth().height(TileLabelHeight), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().height(_root_ide_package_.app.kupe.ui.auth.register.travel_interests_step.components.TileLabelHeight), contentAlignment = Alignment.Center) {
             Text(
                 text = stringResource(interest.nameRes),
                 style = MaterialTheme.typography.labelLarge,

@@ -1,10 +1,10 @@
-package app.kupe.ui.register
+package app.kupe.ui.auth
 
 import android.util.Patterns
 import androidx.annotation.StringRes
 import app.kupe.R
 
-object Validators {
+object AuthValidators {
     private val USERNAME_REGEX = Regex("^[a-zA-Z0-9_.-]+$")
 
     @StringRes

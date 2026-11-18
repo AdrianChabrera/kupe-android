@@ -1,4 +1,4 @@
-package app.kupe.ui.register.travel_style_step.components
+package app.kupe.ui.auth.register.travel_style_step.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -30,13 +30,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.kupe.R
-import app.kupe.ui.register.travel_style_step.TravelStyleUi
+import app.kupe.ui.auth.register.travel_style_step.TravelStyleUi
 import app.kupe.ui.theme.Blush
 import app.kupe.ui.theme.Coral
 
 @Composable
 fun TravelStyleCard(
-    style: TravelStyleUi,
+    style: app.kupe.ui.auth.register.travel_style_step.TravelStyleUi,
     showArrows: Boolean,
     onPrevious: () -> Unit,
     onNext: () -> Unit,

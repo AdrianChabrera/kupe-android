@@ -1,4 +1,4 @@
-package app.kupe.ui.register.travel_style_step.components
+package app.kupe.ui.auth.register.travel_style_step.components
 
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -11,16 +11,16 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import app.kupe.ui.register.travel_style_step.TravelStyleUi
+import app.kupe.ui.auth.register.travel_style_step.TravelStyleUi
 import kotlinx.coroutines.launch
 
 private const val LOOP_PAGES = 10_000
 
 @Composable
 fun TravelStyleCarousel(
-    styles: List<TravelStyleUi>,
+    styles: List<app.kupe.ui.auth.register.travel_style_step.TravelStyleUi>,
     selectedCode: String?,
-    onStyleShown: (TravelStyleUi) -> Unit,
+    onStyleShown: (app.kupe.ui.auth.register.travel_style_step.TravelStyleUi) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val count = styles.size

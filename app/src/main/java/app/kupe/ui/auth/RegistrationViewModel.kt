@@ -1,4 +1,4 @@
-package app.kupe.ui.register
+package app.kupe.ui.auth
 
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
@@ -94,7 +94,7 @@ class RegistrationViewModel(private val auth: AuthRepository) : ViewModel() {
         val current = _state.value
         if (current.isLoading) return
         _state.update { it.copy(showCredentialErrors = true) }
-        if (Validators.email(current.email) != null || Validators.password(current.password) != null) return
+        if (AuthValidators.email(current.email) != null || AuthValidators.password(current.password) != null) return
 
         _state.update { it.copy(isLoading = true, errorRes = null) }
         viewModelScope.launch {
@@ -143,7 +143,7 @@ class RegistrationViewModel(private val auth: AuthRepository) : ViewModel() {
 
     fun validateUsername(): Boolean {
         _state.update { it.copy(showUsernameErrors = true) }
-        return Validators.username(_state.value.username.trim()) == null
+        return AuthValidators.username(_state.value.username.trim()) == null
     }
 
     fun discardPendingRegistration() {

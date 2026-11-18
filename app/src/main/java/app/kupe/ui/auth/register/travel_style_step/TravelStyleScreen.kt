@@ -1,4 +1,4 @@
-package app.kupe.ui.register.travel_style_step
+package app.kupe.ui.auth.register.travel_style_step
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -22,14 +22,14 @@ import app.kupe.ui.components.KupeButtonStyle
 import app.kupe.ui.components.NavigationFooter
 import app.kupe.ui.components.RegistrationScaffold
 import app.kupe.ui.components.StepHeading
-import app.kupe.ui.register.RegistrationViewModel
-import app.kupe.ui.register.travel_style_step.components.TravelStyleCarousel
+import app.kupe.ui.auth.RegistrationViewModel
+import app.kupe.ui.auth.register.travel_style_step.components.TravelStyleCarousel
 import app.kupe.ui.theme.Coral
 
 @Composable
 fun TravelStyleScreen(
     viewModel: RegistrationViewModel,
-    stylesViewModel: TravelStyleViewModel,
+    stylesViewModel: app.kupe.ui.auth.register.travel_style_step.TravelStyleViewModel,
     onBack: () -> Unit,
     onNext: () -> Unit,
 ) {
@@ -59,7 +59,7 @@ fun TravelStyleScreen(
                     KupeButtonStyle.Neutral,
                 )
             }
-            stylesState.styles.isNotEmpty() -> TravelStyleCarousel(
+            stylesState.styles.isNotEmpty() -> _root_ide_package_.app.kupe.ui.auth.register.travel_style_step.components.TravelStyleCarousel(
                 styles = stylesState.styles,
                 selectedCode = state.travelStyleCode,
                 onStyleShown = { viewModel.selectTravelStyle(it.code) },

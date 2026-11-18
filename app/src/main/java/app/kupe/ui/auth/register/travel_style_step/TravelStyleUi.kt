@@ -1,4 +1,4 @@
-package app.kupe.ui.register.travel_style_step
+package app.kupe.ui.auth.register.travel_style_step
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes

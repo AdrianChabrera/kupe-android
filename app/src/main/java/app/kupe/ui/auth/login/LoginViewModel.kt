@@ -1,4 +1,4 @@
-package app.kupe.ui.login
+package app.kupe.ui.auth.login
 
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
@@ -12,7 +12,7 @@ import app.kupe.data.repository.AuthRepository
 import app.kupe.data.repository.ExternalOutcome
 import app.kupe.di.AppContainer
 import app.kupe.ui.common.toMessageRes
-import app.kupe.ui.register.Validators
+import app.kupe.ui.auth.AuthValidators
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -44,7 +44,7 @@ class LoginViewModel(private val auth: AuthRepository) : ViewModel() {
         val current = _state.value
         if (current.isLoading) return
         _state.update { it.copy(showErrors = true) }
-        if (Validators.email(current.email) != null || current.password.isEmpty()) return
+        if (AuthValidators.email(current.email) != null || current.password.isEmpty()) return
 
         _state.update { it.copy(isLoading = true, errorRes = null) }
         viewModelScope.launch {

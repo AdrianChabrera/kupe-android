@@ -1,14 +1,19 @@
 @file:OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 
-package app.kupe.ui.register.credentials_step
+package app.kupe.ui.auth.login
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -43,25 +48,22 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kupe.R
 import app.kupe.data.google.GoogleIdTokenProvider
+import app.kupe.ui.auth.AuthValidators
 import app.kupe.ui.components.AppLogoPlaceholder
 import app.kupe.ui.components.FormError
 import app.kupe.ui.components.GoogleSignInButton
+import app.kupe.ui.components.KupeButton
+import app.kupe.ui.components.KupeButtonStyle
 import app.kupe.ui.components.KupeTextField
-import app.kupe.ui.components.NavigationFooter
-import app.kupe.ui.components.RegistrationScaffold
-import app.kupe.ui.register.RegistrationEvent
-import app.kupe.ui.register.RegistrationViewModel
-import app.kupe.ui.register.Validators
 import app.kupe.ui.theme.Coral
 import kotlinx.coroutines.launch
 
 @Composable
-fun CredentialsScreen(
-    viewModel: RegistrationViewModel,
+fun LoginScreen(
+    viewModel: LoginViewModel,
     googleProvider: GoogleIdTokenProvider,
     onBack: () -> Unit,
-    onContinue: () -> Unit,
-    onAuthenticated: () -> Unit,
+    onLoggedIn: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -69,37 +71,28 @@ fun CredentialsScreen(
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
 
     BackHandler(onBack = onBack)
-    LaunchedEffect(Unit) {
-        viewModel.events.collect { event ->
-            when (event) {
-                RegistrationEvent.CredentialsAccepted -> onContinue()
-                RegistrationEvent.Authenticated -> onAuthenticated()
-                else -> Unit
-            }
-        }
-    }
+    LaunchedEffect(state.loggedIn) { if (state.loggedIn) onLoggedIn() }
 
-    val emailError = if (state.showCredentialErrors) Validators.email(state.email)?.let { stringResource(it) } else null
-    val passwordError = if (state.showCredentialErrors) Validators.password(state.password)?.let { stringResource(it) } else null
+    val emailError = if (state.showErrors) AuthValidators.email(state.email)?.let { stringResource(it) } else null
+    val passwordError = if (state.showErrors && state.password.isEmpty()) stringResource(R.string.error_password_required) else null
 
-    RegistrationScaffold(
-        step = 1,
-        footer = {
-            NavigationFooter(
-                onBack = onBack,
-                onNext = viewModel::submitCredentials,
-                loading = state.isLoading,
-                showChangeLaterHint = false,
-            )
-        },
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .systemBarsPadding()
+            .imePadding()
+            .padding(24.dp),
     ) {
         Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            modifier = Modifier.weight(1f).fillMaxSize().verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            Text(stringResource(R.string.login_title), style = MaterialTheme.typography.headlineLarge)
             AppLogoPlaceholder()
-            Text(stringResource(R.string.credentials_prompt), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.login_prompt), style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(4.dp))
             KupeTextField(
                 label = stringResource(R.string.label_email),
                 value = state.email,
@@ -113,11 +106,11 @@ fun CredentialsScreen(
                 label = stringResource(R.string.label_password),
                 value = state.password,
                 onValueChange = viewModel::onPasswordChange,
-                fieldModifier = Modifier.semantics { contentType = ContentType.NewPassword },
+                fieldModifier = Modifier.semantics { contentType = ContentType.Password },
                 enabled = !state.isLoading,
                 error = passwordError,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done, autoCorrectEnabled = false),
-                keyboardActions = KeyboardActions(onDone = { viewModel.submitCredentials() }),
+                keyboardActions = KeyboardActions(onDone = { viewModel.login() }),
                 visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 trailingIcon = {
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
@@ -129,17 +122,24 @@ fun CredentialsScreen(
                 },
             )
             FormError(state.errorRes)
-            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 HorizontalDivider(Modifier.weight(1f), color = Coral)
                 Text(stringResource(R.string.or_divider), color = Coral, style = MaterialTheme.typography.labelMedium)
                 HorizontalDivider(Modifier.weight(1f), color = Coral)
             }
             GoogleSignInButton(
-                onClick = {
-                    scope.launch { viewModel.onGoogleResult(googleProvider.requestIdToken(context)) }
-                },
+                label = stringResource(R.string.log_in_with),
                 enabled = !state.isLoading,
+                onClick = { scope.launch { viewModel.onGoogleResult(googleProvider.requestIdToken(context)) } },
             )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            KupeButton(stringResource(R.string.action_go_back), onBack, Modifier.weight(1f), KupeButtonStyle.Neutral, enabled = !state.isLoading)
+            KupeButton(stringResource(R.string.action_login), viewModel::login, Modifier.weight(1f), loading = state.isLoading)
         }
     }
 }

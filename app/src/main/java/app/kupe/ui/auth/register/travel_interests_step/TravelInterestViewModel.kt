@@ -1,4 +1,4 @@
-package app.kupe.ui.register
+package app.kupe.ui.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -14,14 +14,14 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class TravelInterestsState(
-    val interests: List<TravelInterestUi> = emptyList(),
+    val interests: List<app.kupe.ui.auth.TravelInterestUi> = emptyList(),
     val loading: Boolean = true,
     val error: Boolean = false,
 )
 
 class TravelInterestViewModel(private val repository: UsersRepository) : ViewModel() {
-    private val _state = MutableStateFlow(TravelInterestsState())
-    val state: StateFlow<TravelInterestsState> = _state.asStateFlow()
+    private val _state = MutableStateFlow(_root_ide_package_.app.kupe.ui.auth.TravelInterestsState())
+    val state: StateFlow<app.kupe.ui.auth.TravelInterestsState> = _state.asStateFlow()
 
     init { load() }
 
@@ -30,8 +30,13 @@ class TravelInterestViewModel(private val repository: UsersRepository) : ViewMod
         viewModelScope.launch {
             repository.travelInterests().fold(
                 onSuccess = { list ->
-                    val interests = list.mapNotNull { TravelInterestUi.fromCode(it) }.distinct().sortedBy { it.ordinal }
-                    _state.update { TravelInterestsState(interests = interests, loading = false) }
+                    val interests = list.mapNotNull { _root_ide_package_.app.kupe.ui.auth.TravelInterestUi.fromCode(it) }.distinct().sortedBy { it.ordinal }
+                    _state.update {
+                        _root_ide_package_.app.kupe.ui.auth.TravelInterestsState(
+                            interests = interests,
+                            loading = false
+                        )
+                    }
                 },
                 onFailure = { _state.update { it.copy(loading = false, error = true) } },
             )

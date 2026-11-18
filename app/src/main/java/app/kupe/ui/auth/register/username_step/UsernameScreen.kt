@@ -1,6 +1,6 @@
 @file:OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 
-package app.kupe.ui.register.username_step
+package app.kupe.ui.auth.register.username_step
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -31,8 +31,8 @@ import app.kupe.ui.components.HintText
 import app.kupe.ui.components.KupeTextField
 import app.kupe.ui.components.NavigationFooter
 import app.kupe.ui.components.RegistrationScaffold
-import app.kupe.ui.register.RegistrationViewModel
-import app.kupe.ui.register.Validators
+import app.kupe.ui.auth.RegistrationViewModel
+import app.kupe.ui.auth.AuthValidators
 
 @Composable
 fun UsernameScreen(viewModel: RegistrationViewModel, onBack: () -> Unit, onNext: () -> Unit) {
@@ -42,7 +42,7 @@ fun UsernameScreen(viewModel: RegistrationViewModel, onBack: () -> Unit, onNext:
     val trimmed = state.username.trim()
     val errorRes = when {
         state.takenUsername != null && state.takenUsername == trimmed -> R.string.error_username_taken
-        state.showUsernameErrors -> Validators.username(trimmed)
+        state.showUsernameErrors -> AuthValidators.username(trimmed)
         else -> null
     }
     val next = { if (viewModel.validateUsername()) onNext() }

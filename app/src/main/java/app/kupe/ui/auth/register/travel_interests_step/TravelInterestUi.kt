@@ -1,4 +1,4 @@
-package app.kupe.ui.register
+package app.kupe.ui.auth
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes

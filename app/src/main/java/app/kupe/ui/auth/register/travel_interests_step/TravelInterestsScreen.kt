@@ -1,4 +1,4 @@
-package app.kupe.ui.register.travel_interests_step
+package app.kupe.ui.auth.register.travel_interests_step
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -26,10 +26,10 @@ import app.kupe.ui.components.KupeButtonStyle
 import app.kupe.ui.components.NavigationFooter
 import app.kupe.ui.components.RegistrationScaffold
 import app.kupe.ui.components.StepHeading
-import app.kupe.ui.register.MAX_TRAVEL_INTERESTS
-import app.kupe.ui.register.RegistrationViewModel
-import app.kupe.ui.register.TravelInterestViewModel
-import app.kupe.ui.register.travel_interests_step.components.TravelInterestTile
+import app.kupe.ui.auth.MAX_TRAVEL_INTERESTS
+import app.kupe.ui.auth.RegistrationViewModel
+import app.kupe.ui.auth.TravelInterestViewModel
+import app.kupe.ui.auth.register.travel_interests_step.components.TravelInterestTile
 import app.kupe.ui.theme.Coral
 
 private const val GRID_COLUMNS = 3
@@ -37,7 +37,7 @@ private const val GRID_COLUMNS = 3
 @Composable
 fun TravelInterestsScreen(
     viewModel: RegistrationViewModel,
-    interestsViewModel: TravelInterestViewModel,
+    interestsViewModel: app.kupe.ui.auth.TravelInterestViewModel,
     onBack: () -> Unit,
     onNext: () -> Unit,
 ) {
@@ -71,14 +71,14 @@ fun TravelInterestsScreen(
                 )
             }
             else -> LazyVerticalGrid(
-                columns = GridCells.Fixed(GRID_COLUMNS),
+                columns = GridCells.Fixed(_root_ide_package_.app.kupe.ui.auth.register.travel_interests_step.GRID_COLUMNS),
                 modifier = Modifier.weight(1f).fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 items(interestsState.interests, key = { it.code }) { interest ->
                     val selected = interest.code in state.travelInterestCodes
-                    TravelInterestTile(
+                    _root_ide_package_.app.kupe.ui.auth.register.travel_interests_step.components.TravelInterestTile(
                         interest = interest,
                         selected = selected,
                         enabled = selected || !limitReached,

@@ -1,4 +1,4 @@
-package app.kupe.ui.register
+package app.kupe.ui.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider

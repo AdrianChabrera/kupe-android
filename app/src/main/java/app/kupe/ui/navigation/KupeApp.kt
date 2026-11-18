@@ -22,20 +22,20 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import app.kupe.di.AppContainer
 import app.kupe.ui.home.HomeScreen
-import app.kupe.ui.login.LoginScreen
-import app.kupe.ui.login.LoginViewModel
-import app.kupe.ui.register.country_step.CountryScreen
-import app.kupe.ui.register.CountrySearchViewModel
-import app.kupe.ui.register.credentials_step.CredentialsScreen
-import app.kupe.ui.register.travel_interests_step.TravelInterestsScreen
-import app.kupe.ui.register.LanguageSearchViewModel
-import app.kupe.ui.register.languages_step.LanguagesScreen
-import app.kupe.ui.register.ProfilePhotoScreen
-import app.kupe.ui.register.RegistrationViewModel
-import app.kupe.ui.register.TravelInterestViewModel
-import app.kupe.ui.register.travel_style_step.TravelStyleScreen
-import app.kupe.ui.register.travel_style_step.TravelStyleViewModel
-import app.kupe.ui.register.username_step.UsernameScreen
+import app.kupe.ui.auth.login.LoginViewModel
+import app.kupe.ui.auth.CountrySearchViewModel
+import app.kupe.ui.auth.LanguageSearchViewModel
+import app.kupe.ui.auth.ProfilePhotoScreen
+import app.kupe.ui.auth.RegistrationViewModel
+import app.kupe.ui.auth.TravelInterestViewModel
+import app.kupe.ui.auth.login.LoginScreen
+import app.kupe.ui.auth.register.country_step.CountryScreen
+import app.kupe.ui.auth.register.credentials_step.CredentialsScreen
+import app.kupe.ui.auth.register.languages_step.LanguagesScreen
+import app.kupe.ui.auth.register.travel_interests_step.TravelInterestsScreen
+import app.kupe.ui.auth.register.travel_style_step.TravelStyleScreen
+import app.kupe.ui.auth.register.travel_style_step.TravelStyleViewModel
+import app.kupe.ui.auth.register.username_step.UsernameScreen
 import app.kupe.ui.welcome.WelcomeScreen
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -100,7 +100,8 @@ fun KupeApp(container: AppContainer) {
                 googleProvider = container.googleIdTokenProvider,
                 onBack = { navController.popBackStack() },
                 onLoggedIn = goHome,
-            )        }
+            )
+        }
         composable(Routes.HOME) {
             HomeScreen(onLogout = { scope.launch { auth.logout() } })
         }
