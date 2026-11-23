@@ -16,10 +16,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import app.kupe.di.AppContainer
 import app.kupe.ui.home.HomeScreen
 import app.kupe.ui.auth.login.LoginViewModel
@@ -36,6 +38,9 @@ import app.kupe.ui.auth.register.travel_interests_step.TravelInterestsScreen
 import app.kupe.ui.auth.register.travel_style_step.TravelStyleScreen
 import app.kupe.ui.auth.register.travel_style_step.TravelStyleViewModel
 import app.kupe.ui.auth.register.username_step.UsernameScreen
+import app.kupe.ui.trips.create.CreateTripScreen
+import app.kupe.ui.trips.create.CreateTripViewModel
+import app.kupe.ui.trips.detail.TripDetailScreen
 import app.kupe.ui.welcome.WelcomeScreen
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -44,7 +49,9 @@ object Routes {
     const val WELCOME = "welcome"
     const val LOGIN = "login"
     const val HOME = "home"
-
+    const val CREATE_TRIP = "trips/create"
+    const val TRIP_ID_ARG = "tripId"
+    const val TRIP_DETAIL = "trips/{$TRIP_ID_ARG}"
     const val REGISTER = "register"
     const val REG_CREDENTIALS = "register/credentials"
     const val REG_USERNAME = "register/username"
@@ -53,6 +60,8 @@ object Routes {
     const val REG_COUNTRY = "register/country"
     const val REG_LANGUAGES = "register/languages"
     const val REG_PHOTO = "register/photo"
+
+    fun tripDetail(tripId: String) = "trips/$tripId"
 }
 
 @Composable
@@ -103,9 +112,30 @@ fun KupeApp(container: AppContainer) {
             )
         }
         composable(Routes.HOME) {
-            HomeScreen(onLogout = { scope.launch { auth.logout() } })
+            HomeScreen(
+                onCreateTrip = { navController.navigate(Routes.CREATE_TRIP) },
+                onLogout = { scope.launch { auth.logout() } },
+            )
         }
-
+        composable(Routes.CREATE_TRIP) {
+            val vm: CreateTripViewModel = viewModel(factory = CreateTripViewModel.factory(container))
+            CreateTripScreen(
+                viewModel = vm,
+                onBack = { navController.popBackStack() },
+                onCreated = { tripId ->
+                    navController.navigate(Routes.tripDetail(tripId)) {
+                        popUpTo(Routes.CREATE_TRIP) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                },
+            )
+        }
+        composable(
+            route = Routes.TRIP_DETAIL,
+            arguments = listOf(navArgument(Routes.TRIP_ID_ARG) { type = NavType.StringType }),
+        ) { entry ->
+            TripDetailScreen(tripId = entry.arguments?.getString(Routes.TRIP_ID_ARG).orEmpty())
+        }
         navigation(startDestination = Routes.REG_CREDENTIALS, route = Routes.REGISTER) {
             composable(Routes.REG_CREDENTIALS) { entry ->
                 val vm = entry.registrationViewModel(navController, container)

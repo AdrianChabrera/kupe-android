@@ -14,6 +14,19 @@
         <string name="language_selector_description">Idioma de la aplicación</string>
         <string name="language_system_default">Idioma del sistema</string>
 
+        <!-- Trips -->
+        <string name="action_create_trip">Crear</string>
+        <string name="create_trip_title">Nuevo viaje</string>
+        <string name="create_trip_prompt">Ponle un nombre a tu viaje para empezar.</string>
+        <string name="label_trip_name">Nombre</string>
+        <string name="label_trip_description">Descripción (opcional)</string>
+        <string name="label_trip_visibility">Visibilidad</string>
+        <string name="trip_visibility_private">Privado</string>
+        <string name="trip_visibility_public">Público</string>
+        <string name="error_trip_name_required">El nombre del viaje es obligatorio.</string>
+        <string name="error_trip_name_length">El nombre del viaje debe tener entre 2 y 255 caracteres.</string>
+        <string name="error_trip_description_length">La descripción del viaje no debe exceder los 1000 caracteres.</string>
+
         <!-- Registration shell -->
         <string name="register_title">Crear cuenta</string>
         <string name="step_indicator">Paso %1$d de %2$d</string>

@@ -34,3 +34,8 @@ interface UsersApi {
     @GET("api/users/travel-interests")
     suspend fun travelInterests(): List<String>
 }
+
+interface TripsApi {
+    @POST("api/trips")
+    suspend fun createTrip(@Body body: TripRequest): TripResponse
+}

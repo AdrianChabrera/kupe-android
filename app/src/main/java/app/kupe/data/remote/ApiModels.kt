@@ -82,6 +82,26 @@ data class Language(val id: String, val code: String, val name: String? = null) 
 @Serializable
 data class TravelStyle(val code: String)
 
+@Serializable
+enum class TripVisibility { Public, Private }
+
+@Serializable
+data class TripRequest(
+    val name: String,
+    val description: String? = null,
+    val visibility: TripVisibility? = null,
+)
+
+@Serializable
+data class TripResponse(
+    val id: String,
+    val name: String,
+    val description: String? = null,
+    val visibility: TripVisibility? = null,
+    val createdAt: String? = null,
+    val updatedAt: String? = null,
+)
+
 object ErrorCodes {
     const val COUNTRY_NOT_FOUND = "COUNTRY_NOT_FOUND"
     const val EMAIL_ALREADY_EXISTS = "EMAIL_ALREADY_EXISTS"

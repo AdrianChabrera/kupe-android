@@ -55,6 +55,8 @@ fun KupeTextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     trailingIcon: @Composable (() -> Unit)? = null,
+    singleLine: Boolean = true,
+    minLines: Int = 1,
 ) {
     Column(modifier) {
         Text(
@@ -69,7 +71,8 @@ fun KupeTextField(
             modifier = fieldModifier.fillMaxWidth(),
             enabled = enabled,
             isError = error != null,
-            singleLine = true,
+            singleLine = singleLine,
+            minLines = minLines,
             shape = RoundedCornerShape(10.dp),
             colors = kupeFieldColors(),
             keyboardOptions = keyboardOptions,

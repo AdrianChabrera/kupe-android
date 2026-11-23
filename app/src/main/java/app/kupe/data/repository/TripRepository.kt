@@ -1,0 +1,24 @@
+package app.kupe.data.repository
+
+import app.kupe.core.network.safeCall
+import app.kupe.data.remote.TripRequest
+import app.kupe.data.remote.TripResponse
+import app.kupe.data.remote.TripVisibility
+import app.kupe.data.remote.TripsApi
+
+class TripsRepository(private val api: TripsApi) {
+
+    suspend fun createTrip(
+        name: String,
+        description: String,
+        visibility: TripVisibility,
+    ): Result<TripResponse> = safeCall {
+        api.createTrip(
+            TripRequest(
+                name = name.trim(),
+                description = description.trim().ifEmpty { null },
+                visibility = visibility,
+            ),
+        )
+    }
+}

@@ -1,4 +1,4 @@
-package app.kupe.ui.register.travel_style_step
+package app.kupe.ui.auth.register.travel_style_step
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -31,7 +31,12 @@ class TravelStyleViewModel(private val repository: UsersRepository) : ViewModel(
             repository.travelStyles().fold(
                 onSuccess = { list ->
                     val styles = list.mapNotNull { TravelStyleUi.fromCode(it) }.sortedBy { it.ordinal }
-                    _state.update { TravelStylesState(styles = styles, loading = false) }
+                    _state.update {
+                        TravelStylesState(
+                            styles = styles,
+                            loading = false
+                        )
+                    }
                 },
                 onFailure = { _state.update { it.copy(loading = false, error = true) } },
             )

@@ -12,9 +12,11 @@ import app.kupe.data.google.GoogleIdTokenProvider
 import app.kupe.data.remote.AuthApi
 import app.kupe.data.remote.Flags
 import app.kupe.data.remote.GeoApi
+import app.kupe.data.remote.TripsApi
 import app.kupe.data.remote.UsersApi
 import app.kupe.data.repository.AuthRepository
 import app.kupe.data.repository.GeoRepository
+import app.kupe.data.repository.TripsRepository
 import app.kupe.data.repository.UsersRepository
 import coil3.ImageLoader
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
@@ -63,6 +65,7 @@ class AppContainer(application: Application) {
     val geoRepository = GeoRepository(retrofit.create(GeoApi::class.java))
 
     val usersRepository = UsersRepository(retrofit.create(UsersApi::class.java))
+    val tripsRepository = TripsRepository(retrofit.create(TripsApi::class.java))
 
     val googleIdTokenProvider: GoogleIdTokenProvider =
         CredentialManagerGoogleIdTokenProvider(BuildConfig.GOOGLE_WEB_CLIENT_ID)

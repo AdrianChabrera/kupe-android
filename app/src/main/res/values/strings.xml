@@ -15,6 +15,19 @@
     <string name="language_system_default">System default</string>
     <string name="log_in_with">Log in with</string>
 
+    <!-- Trips -->
+    <string name="action_create_trip">Create</string>
+    <string name="create_trip_title">New trip</string>
+    <string name="create_trip_prompt">Give your trip a name to get started.</string>
+    <string name="label_trip_name">Name</string>
+    <string name="label_trip_description">Description (optional)</string>
+    <string name="label_trip_visibility">Visibility</string>
+    <string name="trip_visibility_private">Private</string>
+    <string name="trip_visibility_public">Public</string>
+    <string name="error_trip_name_required">Trip name is required.</string>
+    <string name="error_trip_name_length">Trip name must be between 2 and 255 characters.</string>
+    <string name="error_trip_description_length">Trip description must not be longer than 1000 characters.</string>
+
     <!-- Registration shell -->
     <string name="register_title">Create account</string>
     <string name="step_indicator">Step %1$d of %2$d</string>
