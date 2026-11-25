@@ -77,7 +77,7 @@ fun KupeNavigationBar(
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MainDestination.entries.forEach { destination ->
@@ -105,7 +105,7 @@ private fun NavBarItem(destination: MainDestination, selected: Boolean, onClick:
             imageVector = destination.icon,
             contentDescription = stringResource(destination.labelRes),
             tint = if (selected) Ink else Ink.copy(alpha = 0.7f),
-            modifier = Modifier.size(28.dp).rotate(destination.iconRotation),
+            modifier = Modifier.size(40.dp).rotate(destination.iconRotation),
         )
     }
 }
