@@ -27,7 +27,10 @@
     <string name="error_trip_name_required">Trip name is required.</string>
     <string name="error_trip_name_length">Trip name must be between 2 and 255 characters.</string>
     <string name="error_trip_description_length">Trip description must not be longer than 1000 characters.</string>
-
+    <string name="nav_map">Map</string>
+    <string name="nav_trips">Trips</string>
+    <string name="nav_profile">Profile</string>
+    
     <!-- Registration shell -->
     <string name="register_title">Create account</string>
     <string name="step_indicator">Step %1$d of %2$d</string>

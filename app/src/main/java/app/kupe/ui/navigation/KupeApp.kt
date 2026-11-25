@@ -24,6 +24,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import app.kupe.di.AppContainer
 import app.kupe.ui.home.HomeScreen
+import app.kupe.ui.profile.ProfileScreen
+import app.kupe.ui.trips.list.TripsScreen
 import app.kupe.ui.auth.login.LoginViewModel
 import app.kupe.ui.auth.CountrySearchViewModel
 import app.kupe.ui.auth.LanguageSearchViewModel
@@ -49,6 +51,8 @@ object Routes {
     const val WELCOME = "welcome"
     const val LOGIN = "login"
     const val HOME = "home"
+    const val TRIPS = "trips/list"
+    const val PROFILE = "profile"
     const val CREATE_TRIP = "trips/create"
     const val TRIP_ID_ARG = "tripId"
     const val TRIP_DETAIL = "trips/{$TRIP_ID_ARG}"
@@ -77,7 +81,8 @@ fun KupeApp(container: AppContainer) {
 
     val hasSession by auth.hasSession.collectAsStateWithLifecycle(initialValue = null)
     LaunchedEffect(hasSession) {
-        if (hasSession == false && navController.currentDestination?.route == Routes.HOME) {
+        val currentRoute = navController.currentDestination?.route
+        if (hasSession == false && MainDestination.entries.any { it.route == currentRoute }) {
             navController.navigate(Routes.WELCOME) { popUpTo(navController.graph.id) { inclusive = true } }
         }
     }
@@ -92,6 +97,14 @@ fun KupeApp(container: AppContainer) {
         navController.navigate(Routes.HOME) {
             popUpTo(navController.graph.id) { inclusive = true }
             launchSingleTop = true
+        }
+    }
+
+    val navigateMain: (MainDestination) -> Unit = { destination ->
+        navController.navigate(destination.route) {
+            popUpTo(Routes.HOME) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
         }
     }
 
@@ -115,8 +128,11 @@ fun KupeApp(container: AppContainer) {
             HomeScreen(
                 onCreateTrip = { navController.navigate(Routes.CREATE_TRIP) },
                 onLogout = { scope.launch { auth.logout() } },
+                onNavigate = navigateMain,
             )
         }
+        composable(Routes.TRIPS) { TripsScreen(onNavigate = navigateMain) }
+        composable(Routes.PROFILE) { ProfileScreen(onNavigate = navigateMain) }
         composable(Routes.CREATE_TRIP) {
             val vm: CreateTripViewModel = viewModel(factory = CreateTripViewModel.factory(container))
             CreateTripScreen(

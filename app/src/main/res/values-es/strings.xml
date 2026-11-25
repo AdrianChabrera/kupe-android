@@ -26,6 +26,9 @@
         <string name="error_trip_name_required">El nombre del viaje es obligatorio.</string>
         <string name="error_trip_name_length">El nombre del viaje debe tener entre 2 y 255 caracteres.</string>
         <string name="error_trip_description_length">La descripción del viaje no debe exceder los 1000 caracteres.</string>
+        <string name="nav_map">Mapa</string>
+        <string name="nav_trips">Viajes</string>
+        <string name="nav_profile">Perfil</string>
 
         <!-- Registration shell -->
         <string name="register_title">Crear cuenta</string>

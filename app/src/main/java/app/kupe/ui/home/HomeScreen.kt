@@ -1,6 +1,5 @@
 package app.kupe.ui.home
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -19,12 +18,18 @@ import app.kupe.R
 import app.kupe.ui.components.KupeButton
 import app.kupe.ui.components.KupeButtonStyle
 import app.kupe.ui.map.components.KupeMap
+import app.kupe.ui.navigation.MainDestination
+import app.kupe.ui.navigation.MainScaffold
 import app.kupe.ui.theme.Coral
 import app.kupe.ui.theme.Ink
 
 @Composable
-fun HomeScreen(onCreateTrip: () -> Unit, onLogout: () -> Unit) {
-    Box(modifier = Modifier.fillMaxSize()) {
+fun HomeScreen(
+    onCreateTrip: () -> Unit,
+    onLogout: () -> Unit,
+    onNavigate: (MainDestination) -> Unit,
+) {
+    MainScaffold(current = MainDestination.Map, onNavigate = onNavigate) {
         KupeMap(modifier = Modifier.fillMaxSize())
 
         FilledIconButton(
