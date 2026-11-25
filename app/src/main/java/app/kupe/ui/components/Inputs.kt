@@ -90,6 +90,7 @@ fun KupeSearchField(
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     focusManager: FocusManager = LocalFocusManager.current,
+    placeholder: String = stringResource(R.string.search_hint),
 ) {
     OutlinedTextField(
         value = value,

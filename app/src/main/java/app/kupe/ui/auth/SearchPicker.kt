@@ -46,9 +46,11 @@ fun <T> SearchPicker(
     itemLabel: (T) -> String,
     itemFlag: (T) -> String?,
     modifier: Modifier = Modifier,
-) {
+    placeholder: String = stringResource(R.string.search_hint),
+
+    ) {
     Column(modifier) {
-        KupeSearchField(value = state.query, onValueChange = onQueryChange)
+        KupeSearchField(value = state.query, onValueChange = onQueryChange, placeholder = placeholder)
         if (state.query.isNotBlank()) {
             Column(Modifier.padding(top = 8.dp)) {
                 Surface(

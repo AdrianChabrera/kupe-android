@@ -4,6 +4,7 @@ import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface AuthApi {
     @POST("api/auth/register/start")
@@ -25,7 +26,15 @@ interface GeoApi {
 
     @GET("api/countries/languages")
     suspend fun languages(): List<Language>
+
+    @GET("api/countries/places")
+    suspend fun places(
+        @Query("query") query: String,
+        @Query("language") language: String?,
+        @Query("limit") limit: Int = 8,
+    ): List<Place>
 }
+
 
 interface UsersApi {
     @GET("api/users/travel-styles")
@@ -38,4 +47,7 @@ interface UsersApi {
 interface TripsApi {
     @POST("api/trips")
     suspend fun createTrip(@Body body: TripRequest): TripResponse
+
+    @GET("api/trips/destinations")
+    suspend fun destinations(): List<TripDestinationResponse>
 }

@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import app.kupe.R
 import app.kupe.ui.theme.Blush
 import app.kupe.ui.theme.Ink
-import app.kupe.ui.theme.NavBarSurface
+import app.kupe.ui.theme.Rose50
 
 enum class MainDestination(
     val route: String,
@@ -72,7 +72,7 @@ fun KupeNavigationBar(
     Surface(
         modifier = modifier,
         shape = CircleShape,
-        color = NavBarSurface,
+        color = Rose50,
         shadowElevation = 8.dp,
     ) {
         Row(
@@ -97,7 +97,7 @@ private fun NavBarItem(destination: MainDestination, selected: Boolean, onClick:
         modifier = Modifier
             .size(48.dp)
             .clip(CircleShape)
-            .background(if (selected) Blush else NavBarSurface)
+            .background(if (selected) Blush else Rose50)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

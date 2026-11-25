@@ -23,7 +23,6 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import app.kupe.di.AppContainer
-import app.kupe.ui.home.HomeScreen
 import app.kupe.ui.profile.ProfileScreen
 import app.kupe.ui.trips.list.TripsScreen
 import app.kupe.ui.auth.login.LoginViewModel
@@ -40,6 +39,8 @@ import app.kupe.ui.auth.register.travel_interests_step.TravelInterestsScreen
 import app.kupe.ui.auth.register.travel_style_step.TravelStyleScreen
 import app.kupe.ui.auth.register.travel_style_step.TravelStyleViewModel
 import app.kupe.ui.auth.register.username_step.UsernameScreen
+import app.kupe.ui.map.DestinationSearchViewModel
+import app.kupe.ui.map.MapScreen
 import app.kupe.ui.trips.create.CreateTripScreen
 import app.kupe.ui.trips.create.CreateTripViewModel
 import app.kupe.ui.trips.detail.TripDetailScreen
@@ -125,7 +126,9 @@ fun KupeApp(container: AppContainer) {
             )
         }
         composable(Routes.HOME) {
-            HomeScreen(
+            val vm: DestinationSearchViewModel = viewModel(factory = DestinationSearchViewModel.factory(container))
+            MapScreen(
+                viewModel = vm,
                 onCreateTrip = { navController.navigate(Routes.CREATE_TRIP) },
                 onLogout = { scope.launch { auth.logout() } },
                 onNavigate = navigateMain,

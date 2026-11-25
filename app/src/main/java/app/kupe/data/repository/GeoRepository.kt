@@ -4,6 +4,7 @@ import app.kupe.core.network.safeCall
 import app.kupe.data.remote.Country
 import app.kupe.data.remote.GeoApi
 import app.kupe.data.remote.Language
+import app.kupe.data.remote.Place
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -23,4 +24,7 @@ class GeoRepository(private val api: GeoApi) {
         cachedLanguages?.let { Result.success(it) }
             ?: safeCall { api.languages() }.onSuccess { cachedLanguages = it }
     }
+
+    suspend fun searchPlaces(query: String, language: String?): Result<List<Place>> =
+        safeCall { api.places(query, language) }
 }

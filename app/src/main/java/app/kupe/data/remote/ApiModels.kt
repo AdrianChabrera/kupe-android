@@ -102,6 +102,33 @@ data class TripResponse(
     val updatedAt: String? = null,
 )
 
+@Serializable
+data class Place(
+    val id: String,
+    val translatedName: String,
+    val countryIso2: String,
+    val lat: Double,
+    val lon: Double,
+) {
+    fun countryName(locale: Locale): String =
+        runCatching {
+            Locale.Builder().setRegion(countryIso2.uppercase(Locale.ROOT)).build().getDisplayCountry(locale)
+        }.getOrNull()
+            ?.takeIf { it.isNotBlank() && !it.equals(countryIso2, ignoreCase = true) }
+            ?: countryIso2.uppercase(Locale.ROOT)
+
+    fun displayLabel(locale: Locale): String = "$translatedName, ${countryName(locale)}"
+}
+
+@Serializable
+data class TripDestinationResponse(
+    val id: String,
+    val tripId: String,
+    val placeId: String,
+    val startDate: String,
+    val endDate: String,
+)
+
 object ErrorCodes {
     const val COUNTRY_NOT_FOUND = "COUNTRY_NOT_FOUND"
     const val EMAIL_ALREADY_EXISTS = "EMAIL_ALREADY_EXISTS"

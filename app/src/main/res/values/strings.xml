@@ -15,6 +15,13 @@
     <string name="language_system_default">System default</string>
     <string name="log_in_with">Log in with</string>
 
+    <!-- Destination search -->
+    <string name="search_destinations_hint">Search destinations</string>
+    <string name="destination_not_travelled">You haven\'t travelled here yet</string>
+    <string name="destination_travelled">You\'ve travelled here</string>
+    <string name="destination_country_overview">Country overview</string>
+    <string name="action_close">Close</string>
+
     <!-- Trips -->
     <string name="action_create_trip">Create</string>
     <string name="create_trip_title">New trip</string>

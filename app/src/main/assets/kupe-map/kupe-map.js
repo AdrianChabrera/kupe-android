@@ -86,6 +86,19 @@ window.applyLanguage = function (lang) {
   });
 };
 
+var destinationMarker = null;
+
+window.showDestination = function (lat, lng, zoom) {
+  if (!window.map) return;
+  if (!destinationMarker) destinationMarker = new maplibregl.Marker({ color: '#E53935' });
+  destinationMarker.setLngLat([lng, lat]).addTo(window.map);
+  window.map.flyTo({ center: [lng, lat], zoom: zoom, essential: true });
+};
+
+window.clearDestination = function () {
+  if (destinationMarker) destinationMarker.remove();
+};
+
 try {
   window.map = new maplibregl.Map({
     container: 'mapContainer',

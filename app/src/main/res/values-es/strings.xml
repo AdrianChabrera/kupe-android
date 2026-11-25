@@ -14,6 +14,13 @@
         <string name="language_selector_description">Idioma de la aplicación</string>
         <string name="language_system_default">Idioma del sistema</string>
 
+        <!-- Destination search -->
+        <string name="search_destinations_hint">Buscar destinos</string>
+        <string name="destination_not_travelled">Todavía no has viajado aquí</string>
+        <string name="destination_travelled">Ya has viajado aquí</string>
+        <string name="destination_country_overview">Resumen del país</string>
+        <string name="action_close">Cerrar</string>
+
         <!-- Trips -->
         <string name="action_create_trip">Crear</string>
         <string name="create_trip_title">Nuevo viaje</string>

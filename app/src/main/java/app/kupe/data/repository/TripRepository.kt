@@ -1,6 +1,7 @@
 package app.kupe.data.repository
 
 import app.kupe.core.network.safeCall
+import app.kupe.data.remote.TripDestinationResponse
 import app.kupe.data.remote.TripRequest
 import app.kupe.data.remote.TripResponse
 import app.kupe.data.remote.TripVisibility
@@ -21,4 +22,6 @@ class TripsRepository(private val api: TripsApi) {
             ),
         )
     }
+
+    suspend fun destinations(): Result<List<TripDestinationResponse>> = safeCall { api.destinations() }
 }

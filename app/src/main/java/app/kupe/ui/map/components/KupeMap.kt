@@ -43,6 +43,20 @@ class KupeMapController internal constructor(private val webView: WebView) {
             )
         }
     }
+
+    fun showDestination(lat: Double, lng: Double, zoom: Double = 10.0) {
+        webView.post {
+            webView.evaluateJavascript(
+                "window.showDestination && window.showDestination($lat,$lng,$zoom);", null
+            )
+        }
+    }
+
+    fun clearDestination() {
+        webView.post {
+            webView.evaluateJavascript("window.clearDestination && window.clearDestination();", null)
+        }
+    }
 }
 
 private class MapBridge(private val onReady: () -> Unit) {
