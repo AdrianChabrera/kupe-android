@@ -18,6 +18,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.Image
+import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import app.kupe.R
 import app.kupe.ui.theme.Coral
@@ -36,7 +38,8 @@ fun KupeButton(
     style: KupeButtonStyle = KupeButtonStyle.Primary,
     enabled: Boolean = true,
     loading: Boolean = false,
-) {
+    trailingIcon: ImageVector? = null,
+    ) {
     val container = when (style) {
         KupeButtonStyle.Primary -> Coral
         KupeButtonStyle.Neutral -> NeutralGrey
@@ -59,6 +62,10 @@ fun KupeButton(
             CircularProgressIndicator(Modifier.size(20.dp), color = Ink, strokeWidth = 2.dp)
         } else {
             Text(text, style = MaterialTheme.typography.labelLarge)
+            if (trailingIcon != null) {
+                Spacer(Modifier.width(12.dp))
+                Icon(trailingIcon, contentDescription = null, modifier = Modifier.size(24.dp))
+            }
         }
     }
 }

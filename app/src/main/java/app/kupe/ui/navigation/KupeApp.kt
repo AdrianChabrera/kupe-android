@@ -45,6 +45,7 @@ import app.kupe.ui.map.DestinationSearchViewModel
 import app.kupe.ui.map.MapScreen
 import app.kupe.ui.trips.create.CreateTripScreen
 import app.kupe.ui.trips.create.CreateTripViewModel
+import app.kupe.ui.trips.destinations.AddDestinationViewModel
 import app.kupe.ui.trips.detail.TripDetailScreen
 import app.kupe.ui.welcome.WelcomeScreen
 import kotlinx.coroutines.flow.first
@@ -166,15 +167,24 @@ fun KupeApp(container: AppContainer) {
             route = Routes.TRIP_DETAIL,
             arguments = listOf(navArgument(Routes.TRIP_ID_ARG) { type = NavType.StringType }),
         ) { entry ->
-            TripDetailScreen(tripId = entry.arguments?.getString(Routes.TRIP_ID_ARG).orEmpty())
+            val tripId = entry.arguments?.getString(Routes.TRIP_ID_ARG).orEmpty()
+            TripDetailScreen(
+                tripId = tripId,
+                onAddDestinations = { navController.navigate(Routes.addDestination(it)) },
+            )
         }
         composable(
             route = Routes.ADD_DESTINATION,
             arguments = listOf(navArgument(Routes.TRIP_ID_ARG) { type = NavType.StringType }),
         ) { entry ->
+            val tripId = entry.arguments?.getString(Routes.TRIP_ID_ARG).orEmpty()
+            val vm: AddDestinationViewModel = viewModel(factory = AddDestinationViewModel.factory(container, tripId))
+            val searchVm: DestinationSearchViewModel = viewModel(factory = DestinationSearchViewModel.factory(container))
             AddDestinationScreen(
-                tripId = entry.arguments?.getString(Routes.TRIP_ID_ARG).orEmpty(),
+                viewModel = vm,
+                searchViewModel = searchVm,
                 onBack = { navController.popBackStack() },
+                onAdded = { navController.popBackStack() },
             )
         }
         navigation(startDestination = Routes.REG_CREDENTIALS, route = Routes.REGISTER) {

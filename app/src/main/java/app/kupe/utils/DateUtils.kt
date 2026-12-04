@@ -1,7 +1,12 @@
 package app.kupe.utils
 
 import java.text.DateFormatSymbols
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
+
+const val DAY_MS = 86_400_000L
 
 private val DATE_PREFIX = Regex("""^(\d{4})-(\d{2})-\d{2}""")
 
@@ -30,3 +35,11 @@ fun formatTripDates(startDate: String?, endDate: String?, locale: Locale): Strin
 }
 
 private fun String.capitalized(locale: Locale) = replaceFirstChar { it.titlecase(locale) }
+
+private fun utcFormat(pattern: String) =
+    SimpleDateFormat(pattern, Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
+
+fun Long.toIsoDate(): String = utcFormat("yyyy-MM-dd").format(Date(this))
+fun Long.toDisplayDate(): String = utcFormat("dd-MM-yyyy").format(Date(this))
+fun parseIsoDateUtc(value: String): Long? =
+    runCatching { utcFormat("yyyy-MM-dd").parse(value.take(10))?.time }.getOrNull()

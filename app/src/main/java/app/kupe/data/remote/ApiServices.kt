@@ -47,9 +47,16 @@ interface UsersApi {
 interface TripsApi {
     @GET("api/trips")
     suspend fun listTrips(): List<TripSummaryResponse>
+
     @POST("api/trips")
     suspend fun createTrip(@Body body: TripRequest): TripResponse
 
     @GET("api/trips/destinations")
     suspend fun destinations(): List<TripDestinationResponse>
+
+    @GET("api/trips/{tripId}/destinations")
+    suspend fun tripDestinations(@Path("tripId") tripId: String): List<TripDestinationResponse>
+
+    @POST("api/trips/destinations/add-destination")
+    suspend fun addDestination(@Body body: AddDestinationRequest): TripDestinationResponse
 }

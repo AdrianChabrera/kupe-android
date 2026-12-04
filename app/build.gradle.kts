@@ -38,6 +38,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+        isCoreLibraryDesugaringEnabled = true
     }
 
     buildFeatures {
@@ -89,4 +90,6 @@ dependencies {
     implementation(libs.reorderable)
     implementation(libs.maplibre)
     implementation(libs.androidx.webkit)
+    implementation(libs.calendar.compose)
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
 }

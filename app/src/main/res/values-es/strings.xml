@@ -45,6 +45,18 @@
                 <item quantity="many">%d días</item>
                 <item quantity="other">%d días</item>
         </plurals>
+        <string name="add_destination_title">Añadir destino</string>
+        <string name="label_location">Ubicación</string>
+        <string name="label_start_date">Fecha de inicio</string>
+        <string name="label_end_date">Fecha de fin</string>
+        <string name="action_add">Añadir</string>
+        <string name="action_accept">Aceptar</string>
+        <string name="action_cancel">Cancelar</string>
+        <string name="add_destination_dates_hint">Viaje actual: %1$s – %2$s. El nuevo destino debe empezar el último día o el día siguiente, o terminar el primer día o el día anterior.</string>
+        <string name="error_destination_required">Selecciona un destino</string>
+        <string name="error_destination_end_before_start">La fecha de fin debe ser igual o posterior a la de inicio</string>
+        <string name="error_destination_dates_not_adjacent">Las fechas deben estar justo a continuación de las del viaje</string>
+        <string name="calendar_legend_occupied">Días ocupados</string>
 
         <!-- Registration shell -->
         <string name="register_title">Crear cuenta</string>
