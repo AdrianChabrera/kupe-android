@@ -2,9 +2,7 @@ package app.kupe.ui.trips.destinations
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,7 +15,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.Icon
@@ -28,9 +25,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
@@ -42,11 +36,11 @@ import app.kupe.data.remote.Flags
 import app.kupe.ui.auth.SearchPicker
 import app.kupe.ui.components.FormError
 import app.kupe.ui.components.KupeButton
-import app.kupe.ui.components.KupeDatePickerDialog
 import app.kupe.ui.components.KupeTopBar
 import app.kupe.ui.components.kupeFieldColors
 import app.kupe.ui.map.DestinationSearchViewModel
 import app.kupe.ui.theme.Coral
+import app.kupe.ui.trips.destinations.components.AddDestinationDateField
 import app.kupe.utils.toDisplayDate
 
 @Composable
@@ -139,23 +133,27 @@ fun AddDestinationScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                DateField(
+                AddDestinationDateField(
                     label = stringResource(R.string.label_start_date),
                     millis = state.startDate,
                     enabled = enabled && !state.isLoadingTrip,
                     isError = datesError != null,
                     minMillis = null,
-                    occupiedDays = state.occupiedDays,
+                    maxMillis = null,
+                    ownRange = state.ownRange,
+                    otherRanges = state.otherRanges,
                     onPicked = viewModel::onStartDateChange,
                     modifier = Modifier.weight(1f),
                 )
-                DateField(
+                AddDestinationDateField(
                     label = stringResource(R.string.label_end_date),
                     millis = state.endDate,
                     enabled = enabled && !state.isLoadingTrip,
                     isError = datesError != null,
                     minMillis = state.startDate,
-                    occupiedDays = state.occupiedDays,
+                    maxMillis = state.maxEndMillis,
+                    ownRange = state.ownRange,
+                    otherRanges = state.otherRanges,
                     onPicked = viewModel::onEndDateChange,
                     modifier = Modifier.weight(1f),
                 )
@@ -186,59 +184,6 @@ fun AddDestinationScreen(
             loading = state.isSaving,
             enabled = !state.isLoadingTrip,
             trailingIcon = Icons.Default.Save,
-        )
-    }
-}
-
-@Composable
-private fun DateField(
-    label: String,
-    millis: Long?,
-    enabled: Boolean,
-    isError: Boolean,
-    minMillis: Long?,
-    occupiedDays: Set<Long>,
-    onPicked: (Long) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    var open by remember { mutableStateOf(false) }
-
-    Column(modifier) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium,
-            color = Coral,
-            modifier = Modifier.padding(bottom = 4.dp),
-        )
-        Box {
-            OutlinedTextField(
-                value = millis?.toDisplayDate().orEmpty(),
-                onValueChange = {},
-                readOnly = true,
-                enabled = enabled,
-                isError = isError,
-                singleLine = true,
-                shape = RoundedCornerShape(10.dp),
-                colors = kupeFieldColors(),
-                modifier = Modifier.fillMaxWidth(),
-                trailingIcon = {
-                    Icon(Icons.Default.ArrowDropDown, contentDescription = null, tint = Coral)
-                },
-            )
-            Box(Modifier.matchParentSize().clickable(enabled = enabled) { open = true })
-        }
-    }
-
-    if (open) {
-        KupeDatePickerDialog(
-            initialMillis = millis,
-            minMillis = minMillis,
-            highlightedDays = occupiedDays,
-            onConfirm = {
-                onPicked(it)
-                open = false
-            },
-            onDismiss = { open = false },
         )
     }
 }

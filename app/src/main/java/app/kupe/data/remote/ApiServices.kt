@@ -59,4 +59,7 @@ interface TripsApi {
 
     @POST("api/trips/destinations/add-destination")
     suspend fun addDestination(@Body body: AddDestinationRequest): TripDestinationResponse
+
+    @GET("api/trips/occupied-dates")
+    suspend fun occupiedDates(): List<OccupiedDatesResponse>
 }

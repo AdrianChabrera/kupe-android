@@ -53,10 +53,12 @@
         <string name="action_accept">Aceptar</string>
         <string name="action_cancel">Cancelar</string>
         <string name="add_destination_dates_hint">Viaje actual: %1$s – %2$s. El nuevo destino debe empezar el último día o el día siguiente, o terminar el primer día o el día anterior.</string>
+        <string name="error_destination_dates_overlap">Esas fechas se solapan con otro destino</string>
+        <string name="calendar_legend_this_trip">Este viaje</string>
+        <string name="calendar_legend_other_trips">Otros viajes</string>
         <string name="error_destination_required">Selecciona un destino</string>
         <string name="error_destination_end_before_start">La fecha de fin debe ser igual o posterior a la de inicio</string>
         <string name="error_destination_dates_not_adjacent">Las fechas deben estar justo a continuación de las del viaje</string>
-        <string name="calendar_legend_occupied">Días ocupados</string>
 
         <!-- Registration shell -->
         <string name="register_title">Crear cuenta</string>

@@ -3,6 +3,7 @@ package app.kupe.ui.trips
 import androidx.annotation.StringRes
 import app.kupe.R
 import app.kupe.utils.DAY_MS
+import app.kupe.utils.DayRange
 
 object TripValidators {
     @StringRes
@@ -19,13 +20,24 @@ object TripValidators {
     }
 
     @StringRes
-    fun destinationDates(start: Long, end: Long, tripStart: Long?, tripEnd: Long?): Int? {
+    fun destinationDates(
+        start: Long,
+        end: Long,
+        tripStart: Long?,
+        tripEnd: Long?,
+        otherTrips: List<DayRange>,
+    ): Int? {
         if (end < start) return R.string.error_destination_end_before_start
+        val s = start / DAY_MS
+        val e = end / DAY_MS
+        if (otherTrips.any { s <= it.end && e >= it.start }) return R.string.error_destination_dates_overlap
         if (tripStart == null || tripEnd == null) return null
-        val day = DAY_MS
-        val adjacent = start == tripEnd + day || start == tripEnd ||
-                end == tripStart - day || end == tripStart
+        val ts = tripStart / DAY_MS
+        val te = tripEnd / DAY_MS
+        val adjacent = s == te + 1 || s == te || e == ts - 1 || e == ts
         return if (adjacent) null else R.string.error_destination_dates_not_adjacent
     }
+
+
 
 }

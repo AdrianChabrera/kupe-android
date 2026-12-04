@@ -52,11 +52,12 @@
     <string name="action_add">Add</string>
     <string name="action_accept">Accept</string>
     <string name="action_cancel">Cancel</string>
-    <string name="add_destination_dates_hint">Current trip: %1$s – %2$s. The new destination must start on the last day or the day after, or end on the first day or the day before.</string>
+    <string name="add_destination_dates_hint">Current trip: %1$s – %2$s. The new destination must start on the last day or the day after, or end on the first day or the day before.</string>    <string name="error_destination_dates_overlap">Those dates overlap with another destination</string>
+    <string name="calendar_legend_this_trip">This trip</string>
+    <string name="calendar_legend_other_trips">Other trips</string>
     <string name="error_destination_required">Select a destination</string>
     <string name="error_destination_end_before_start">The end date must be on or after the start date</string>
     <string name="error_destination_dates_not_adjacent">The dates must be right next to the current trip dates</string>
-    <string name="calendar_legend_occupied">Days occupied</string>
 
     <!-- Registration shell -->
     <string name="register_title">Create account</string>

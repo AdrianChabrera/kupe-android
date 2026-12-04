@@ -12,6 +12,10 @@ private val DATE_PREFIX = Regex("""^(\d{4})-(\d{2})-\d{2}""")
 
 private data class YearMonth(val year: Int, val month: Int)
 
+data class DayRange(val start: Long, val end: Long) {
+    operator fun contains(day: Long) = day in start..end
+}
+
 private fun parseYearMonth(value: String?): YearMonth? {
     val match = value?.let(DATE_PREFIX::find) ?: return null
     val (year, month) = match.destructured
@@ -43,3 +47,5 @@ fun Long.toIsoDate(): String = utcFormat("yyyy-MM-dd").format(Date(this))
 fun Long.toDisplayDate(): String = utcFormat("dd-MM-yyyy").format(Date(this))
 fun parseIsoDateUtc(value: String): Long? =
     runCatching { utcFormat("yyyy-MM-dd").parse(value.take(10))?.time }.getOrNull()
+
+fun parseIsoEpochDay(value: String): Long? = parseIsoDateUtc(value)?.div(DAY_MS)
