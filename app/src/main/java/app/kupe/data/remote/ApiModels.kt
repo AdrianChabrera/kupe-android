@@ -129,6 +129,20 @@ data class TripDestinationResponse(
     val endDate: String,
 )
 
+@Serializable
+data class TripSummaryResponse(
+    val id: String,
+    val name: String,
+    val visibility: TripVisibility? = null,
+    val startDate: String? = null,
+    val endDate: String? = null,
+    val destinationsCount: Int = 0,
+    val countryCodes: List<String>? = null,
+    val daysCount: Int = 0,
+    val createdAt: String? = null,
+    val updatedAt: String? = null,
+)
+
 object ErrorCodes {
     const val COUNTRY_NOT_FOUND = "COUNTRY_NOT_FOUND"
     const val EMAIL_ALREADY_EXISTS = "EMAIL_ALREADY_EXISTS"

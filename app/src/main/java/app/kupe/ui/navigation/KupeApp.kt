@@ -24,7 +24,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import app.kupe.di.AppContainer
 import app.kupe.ui.profile.ProfileScreen
+import app.kupe.ui.trips.destinations.AddDestinationScreen
 import app.kupe.ui.trips.list.TripsScreen
+import app.kupe.ui.trips.list.TripsViewModel
 import app.kupe.ui.auth.login.LoginViewModel
 import app.kupe.ui.auth.CountrySearchViewModel
 import app.kupe.ui.auth.LanguageSearchViewModel
@@ -52,11 +54,12 @@ object Routes {
     const val WELCOME = "welcome"
     const val LOGIN = "login"
     const val HOME = "home"
-    const val TRIPS = "trips/list"
+    const val TRIPS = "my-trips"
     const val PROFILE = "profile"
     const val CREATE_TRIP = "trips/create"
     const val TRIP_ID_ARG = "tripId"
     const val TRIP_DETAIL = "trips/{$TRIP_ID_ARG}"
+    const val ADD_DESTINATION = "trips/{$TRIP_ID_ARG}/add-destination"
     const val REGISTER = "register"
     const val REG_CREDENTIALS = "register/credentials"
     const val REG_USERNAME = "register/username"
@@ -67,6 +70,7 @@ object Routes {
     const val REG_PHOTO = "register/photo"
 
     fun tripDetail(tripId: String) = "trips/$tripId"
+    fun addDestination(tripId: String) = "trips/$tripId/add-destination"
 }
 
 @Composable
@@ -134,7 +138,16 @@ fun KupeApp(container: AppContainer) {
                 onNavigate = navigateMain,
             )
         }
-        composable(Routes.TRIPS) { TripsScreen(onNavigate = navigateMain) }
+        composable(Routes.TRIPS) {
+            val vm: TripsViewModel = viewModel(factory = TripsViewModel.factory(container))
+            TripsScreen(
+                viewModel = vm,
+                onNavigate = navigateMain,
+                onCreateTrip = { navController.navigate(Routes.CREATE_TRIP) },
+                onTripClick = { tripId -> navController.navigate(Routes.tripDetail(tripId)) },
+                onAddDestinations = { tripId -> navController.navigate(Routes.addDestination(tripId)) },
+            )
+        }
         composable(Routes.PROFILE) { ProfileScreen(onNavigate = navigateMain) }
         composable(Routes.CREATE_TRIP) {
             val vm: CreateTripViewModel = viewModel(factory = CreateTripViewModel.factory(container))
@@ -154,6 +167,15 @@ fun KupeApp(container: AppContainer) {
             arguments = listOf(navArgument(Routes.TRIP_ID_ARG) { type = NavType.StringType }),
         ) { entry ->
             TripDetailScreen(tripId = entry.arguments?.getString(Routes.TRIP_ID_ARG).orEmpty())
+        }
+        composable(
+            route = Routes.ADD_DESTINATION,
+            arguments = listOf(navArgument(Routes.TRIP_ID_ARG) { type = NavType.StringType }),
+        ) { entry ->
+            AddDestinationScreen(
+                tripId = entry.arguments?.getString(Routes.TRIP_ID_ARG).orEmpty(),
+                onBack = { navController.popBackStack() },
+            )
         }
         navigation(startDestination = Routes.REG_CREDENTIALS, route = Routes.REGISTER) {
             composable(Routes.REG_CREDENTIALS) { entry ->

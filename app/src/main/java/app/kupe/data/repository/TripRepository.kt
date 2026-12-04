@@ -4,10 +4,13 @@ import app.kupe.core.network.safeCall
 import app.kupe.data.remote.TripDestinationResponse
 import app.kupe.data.remote.TripRequest
 import app.kupe.data.remote.TripResponse
+import app.kupe.data.remote.TripSummaryResponse
 import app.kupe.data.remote.TripVisibility
 import app.kupe.data.remote.TripsApi
 
 class TripsRepository(private val api: TripsApi) {
+
+    suspend fun listTrips(): Result<List<TripSummaryResponse>> = safeCall { api.listTrips() }
 
     suspend fun createTrip(
         name: String,

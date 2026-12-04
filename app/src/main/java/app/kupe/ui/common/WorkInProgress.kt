@@ -25,12 +25,12 @@ import app.kupe.R
 import app.kupe.ui.theme.Coral
 
 @Composable
-fun WorkInProgress(modifier: Modifier = Modifier) {
+fun WorkInProgress(modifier: Modifier = Modifier, withSystemBarsPadding: Boolean = true) {
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .systemBarsPadding()
+            .then(if (withSystemBarsPadding) Modifier.systemBarsPadding() else Modifier)
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,

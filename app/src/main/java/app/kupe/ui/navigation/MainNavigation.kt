@@ -32,6 +32,8 @@ import app.kupe.ui.theme.Blush
 import app.kupe.ui.theme.Ink
 import app.kupe.ui.theme.Rose50
 
+val MainNavigationBarClearance = 96.dp
+
 enum class MainDestination(
     val route: String,
     val icon: ImageVector,

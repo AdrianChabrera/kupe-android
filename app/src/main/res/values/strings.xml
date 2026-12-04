@@ -37,6 +37,14 @@
     <string name="nav_map">Map</string>
     <string name="nav_trips">Trips</string>
     <string name="nav_profile">Profile</string>
+    <string name="trips_title">My trips</string>
+    <string name="trips_empty_title">No trips registered yet</string>
+    <string name="trips_empty_action">Register your first one</string>
+    <string name="trip_add_destinations">Add destinations</string>
+    <plurals name="trip_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
     
     <!-- Registration shell -->
     <string name="register_title">Create account</string>
