@@ -165,7 +165,7 @@ private fun EmptyTrips(onCreateTrip: () -> Unit, bottomPadding: Dp) {
 }
 
 @Composable
-private fun LoadError(@StringRes messageRes: Int, onRetry: () -> Unit, bottomPadding: Dp) {
+internal fun LoadError(@StringRes messageRes: Int, onRetry: () -> Unit, bottomPadding: Dp) {
     Column(
         modifier = Modifier.fillMaxSize().padding(start = 32.dp, end = 32.dp, bottom = bottomPadding),
         horizontalAlignment = Alignment.CenterHorizontally,

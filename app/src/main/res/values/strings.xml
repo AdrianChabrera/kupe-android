@@ -41,6 +41,8 @@
     <string name="trips_empty_title">No trips registered yet</string>
     <string name="trips_empty_action">Register your first one</string>
     <string name="trip_add_destinations">Add destinations</string>
+    <string name="action_edit_trip">Edit trip</string>
+    <string name="destination_date_pattern">MMMM d, yyyy</string>
     <plurals name="trip_days">
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>

@@ -64,7 +64,11 @@ fun RegistrationScaffold(
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(12.dp))
-        StepIndicator(current = step, total = REGISTRATION_STEPS)
+        DotsIndicator(
+            count = REGISTRATION_STEPS,
+            selectedIndex = step - 1,
+            description = stringResource(R.string.step_indicator, step, REGISTRATION_STEPS),
+        )
         Spacer(Modifier.height(24.dp))
         Column(Modifier.weight(1f).fillMaxWidth(), content = content)
         Spacer(Modifier.height(12.dp))
@@ -74,28 +78,6 @@ fun RegistrationScaffold(
             horizontalAlignment = Alignment.CenterHorizontally,
             content = footer,
         )
-    }
-}
-
-@Composable
-fun StepIndicator(current: Int, total: Int, modifier: Modifier = Modifier) {
-    val description = stringResource(R.string.step_indicator, current, total)
-    Row(
-        modifier = modifier.semantics { contentDescription = description },
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        for (index in 1..total) {
-            val active = index == current
-            val width by animateDpAsState(if (active) 24.dp else 8.dp, label = "stepDotWidth")
-            Box(
-                Modifier
-                    .width(width)
-                    .height(8.dp)
-                    .clip(CircleShape)
-                    .then(if (active) Modifier.background(Coral) else Modifier.border(1.dp, Coral, CircleShape)),
-            )
-        }
     }
 }
 

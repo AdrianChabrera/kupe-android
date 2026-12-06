@@ -6,6 +6,9 @@ object Flags {
 
     fun forCountry(iso2: String): String? = url(iso2.lowercase())
 
+    fun forCountryLarge(iso2: String): String? =
+        iso2.lowercase().takeIf { VALID_CODE.matches(it) }?.let { "https://$HOST/h240/$it.png" }
+
     fun forLanguage(code: String): String? {
         val normalized = code.lowercase().substringBefore('-').substringBefore('_')
         return LANGUAGE_TO_FLAG[normalized]?.let(::url)

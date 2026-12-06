@@ -127,6 +127,27 @@ data class TripDestinationResponse(
     val placeId: String,
     val startDate: String,
     val endDate: String,
+    val placeName: String = "",
+    val placeCountryName: String = "",
+    val placeCountryCode: String = "",
+) {
+    fun countryName(locale: Locale): String =
+        runCatching {
+            Locale.Builder().setRegion(placeCountryCode.uppercase(Locale.ROOT)).build().getDisplayCountry(locale)
+        }.getOrNull()
+            ?.takeIf { it.isNotBlank() && !it.equals(placeCountryCode, ignoreCase = true) }
+            ?: placeCountryName.ifBlank { placeCountryCode.uppercase(Locale.ROOT) }
+}
+
+@Serializable
+data class TripDetailResponse(
+    val id: String,
+    val name: String,
+    val description: String? = null,
+    val visibility: TripVisibility? = null,
+    val startDate: String? = null,
+    val endDate: String? = null,
+    val destinations: List<TripDestinationResponse> = emptyList(),
 )
 
 @Serializable

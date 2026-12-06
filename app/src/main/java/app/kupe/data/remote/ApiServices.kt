@@ -48,6 +48,9 @@ interface TripsApi {
     @GET("api/trips")
     suspend fun listTrips(): List<TripSummaryResponse>
 
+    @GET("api/trips/{tripId}")
+    suspend fun trip(@Path("tripId") tripId: String): TripDetailResponse
+
     @POST("api/trips")
     suspend fun createTrip(@Body body: TripRequest): TripResponse
 

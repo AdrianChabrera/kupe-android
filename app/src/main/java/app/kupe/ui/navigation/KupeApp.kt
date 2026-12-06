@@ -47,6 +47,8 @@ import app.kupe.ui.trips.create.CreateTripScreen
 import app.kupe.ui.trips.create.CreateTripViewModel
 import app.kupe.ui.trips.destinations.AddDestinationViewModel
 import app.kupe.ui.trips.detail.TripDetailScreen
+import app.kupe.ui.trips.detail.TripDetailViewModel
+import app.kupe.ui.trips.edit.EditTripScreen
 import app.kupe.ui.welcome.WelcomeScreen
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -61,6 +63,7 @@ object Routes {
     const val TRIP_ID_ARG = "tripId"
     const val TRIP_DETAIL = "trips/{$TRIP_ID_ARG}"
     const val ADD_DESTINATION = "trips/{$TRIP_ID_ARG}/add-destination"
+    const val EDIT_TRIP = "trips/{$TRIP_ID_ARG}/edit"
     const val REGISTER = "register"
     const val REG_CREDENTIALS = "register/credentials"
     const val REG_USERNAME = "register/username"
@@ -72,6 +75,7 @@ object Routes {
 
     fun tripDetail(tripId: String) = "trips/$tripId"
     fun addDestination(tripId: String) = "trips/$tripId/add-destination"
+    fun editTrip(tripId: String) = "trips/$tripId/edit"
 }
 
 @Composable
@@ -168,10 +172,20 @@ fun KupeApp(container: AppContainer) {
             arguments = listOf(navArgument(Routes.TRIP_ID_ARG) { type = NavType.StringType }),
         ) { entry ->
             val tripId = entry.arguments?.getString(Routes.TRIP_ID_ARG).orEmpty()
+            val vm: TripDetailViewModel = viewModel(factory = TripDetailViewModel.factory(container, tripId))
             TripDetailScreen(
-                tripId = tripId,
+                viewModel = vm,
+                onBack = { navController.popBackStack() },
+                onEdit = { navController.navigate(Routes.editTrip(tripId)) },
                 onAddDestinations = { navController.navigate(Routes.addDestination(it)) },
+                onNavigate = navigateMain,
             )
+        }
+        composable(
+            route = Routes.EDIT_TRIP,
+            arguments = listOf(navArgument(Routes.TRIP_ID_ARG) { type = NavType.StringType }),
+        ) {
+            EditTripScreen(onBack = { navController.popBackStack() })
         }
         composable(
             route = Routes.ADD_DESTINATION,

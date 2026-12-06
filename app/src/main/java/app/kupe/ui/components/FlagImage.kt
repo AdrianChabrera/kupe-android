@@ -15,16 +15,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import app.kupe.ui.theme.Coral
 import coil3.compose.AsyncImage
 
 @Composable
-fun FlagImage(url: String?, modifier: Modifier = Modifier) {
+fun FlagImage(url: String?, modifier: Modifier = Modifier, size: DpSize = DpSize(36.dp, 26.dp)) {
     val fallback = rememberVectorPainter(Icons.Default.Language)
     Box(
         modifier = modifier
-            .size(width = 36.dp, height = 26.dp)
+            .size(size)
             .clip(RoundedCornerShape(4.dp))
             .background(Color.White.copy(alpha = 0.6f)),
     ) {

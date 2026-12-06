@@ -2,6 +2,8 @@ package app.kupe.utils
 
 import java.text.DateFormatSymbols
 import java.text.SimpleDateFormat
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
@@ -49,3 +51,7 @@ fun parseIsoDateUtc(value: String): Long? =
     runCatching { utcFormat("yyyy-MM-dd").parse(value.take(10))?.time }.getOrNull()
 
 fun parseIsoEpochDay(value: String): Long? = parseIsoDateUtc(value)?.div(DAY_MS)
+
+fun formatDestinationDate(isoDate: String, pattern: String, locale: Locale): String =
+    runCatching { LocalDate.parse(isoDate.take(10)).format(DateTimeFormatter.ofPattern(pattern, locale)) }
+        .getOrDefault(isoDate)
