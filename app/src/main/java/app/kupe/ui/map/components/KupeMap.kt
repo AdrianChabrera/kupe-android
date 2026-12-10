@@ -1,6 +1,7 @@
 package app.kupe.ui.map.components
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.net.Uri
 import android.util.Log
 import android.webkit.ConsoleMessage
@@ -19,10 +20,16 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.webkit.WebViewAssetLoader
+import app.kupe.BuildConfig
+import okhttp3.Cache
+import okhttp3.OkHttpClient
+import okhttp3.Request
 import org.json.JSONObject
+import java.io.File
+import java.io.IOException
 import java.util.Locale
 
-const val DEFAULT_MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty"
+const val DEFAULT_MAP_STYLE = "https://tiles.openfreemap.org/styles/bright"
 
 private const val TAG = "KupeMap"
 private const val MAP_PAGE = "https://appassets.androidplatform.net/assets/kupe-map/index.html"
@@ -69,6 +76,47 @@ private class MapBridge(private val onReady: () -> Unit) {
     }
 }
 
+private object MapTileLoader {
+    private const val HOST = "tiles.openfreemap.org"
+    private var client: OkHttpClient? = null
+
+    @Synchronized
+    private fun client(ctx: Context): OkHttpClient = client ?: OkHttpClient.Builder()
+        .cache(Cache(File(ctx.cacheDir, "map-http"), 250L * 1024 * 1024))
+        .addNetworkInterceptor { chain ->
+            val response = chain.proceed(chain.request())
+            if (chain.request().url.encodedPath.endsWith(".pbf")) {
+                response.newBuilder()
+                    .removeHeader("Pragma")
+                    .header("Cache-Control", "public, max-age=604800")
+                    .build()
+            } else response
+        }
+        .build()
+        .also { client = it }
+
+    fun load(ctx: Context, request: WebResourceRequest): WebResourceResponse? {
+        val url = request.url
+        if (request.method != "GET" || url.scheme != "https" || url.host != HOST) return null
+        return try {
+            val response = client(ctx).newCall(Request.Builder().url(url.toString()).build()).execute()
+            val body = response.body
+            if (!response.isSuccessful || body == null) {
+                response.close()
+                return null
+            }
+            val mime = response.header("Content-Type")?.substringBefore(';') ?: "application/octet-stream"
+            WebResourceResponse(
+                mime, null, response.code, "OK",
+                mapOf("Access-Control-Allow-Origin" to "*"),
+                body.byteStream(),
+            )
+        } catch (e: IOException) {
+            null
+        }
+    }
+}
+
 private fun mapUrl(
     styleUrl: String,
     lat: Double,
@@ -93,9 +141,9 @@ fun KupeMap(
     styleUrl: String = DEFAULT_MAP_STYLE,
     initialLat: Double = 40.4168,
     initialLng: Double = -3.7038,
-    initialZoom: Double = 1.5,
+    initialZoom: Double = 1.0,
     language: String = Locale.getDefault().language,
-    debug: Boolean = true,
+    debug: Boolean = BuildConfig.DEBUG,
     onMapReady: (KupeMapController) -> Unit = {},
 ) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -136,7 +184,9 @@ fun KupeMap(
                     override fun shouldInterceptRequest(
                         view: WebView,
                         request: WebResourceRequest,
-                    ): WebResourceResponse? = assetLoader.shouldInterceptRequest(request.url)
+                    ): WebResourceResponse? =
+                        assetLoader.shouldInterceptRequest(request.url)
+                            ?: MapTileLoader.load(ctx.applicationContext, request)
                 }
                 wv.webChromeClient = object : WebChromeClient() {
                     override fun onConsoleMessage(m: ConsoleMessage): Boolean {

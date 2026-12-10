@@ -12,8 +12,10 @@ var dbg = document.getElementById('dbg');
 if (CFG.debug) document.body.classList.add('debug');
 
 function log(t) {
-  dbg.textContent += '\n' + t;
-  dbg.scrollTop = dbg.scrollHeight;
+  if (dbg) {
+    dbg.textContent += '\n' + t;
+    dbg.scrollTop = dbg.scrollHeight;
+  }
   try { Android.log(t); } catch (e) {}
 }
 window.onerror = function (m) { log('ERROR: ' + m); };
@@ -73,16 +75,21 @@ function fitAll() { drawStars(); fitMap(); }
 fitAll();
 window.addEventListener('resize', fitAll);
 
+function languageExpr(lang) {
+  return ['coalesce', ['get', 'name:' + lang], ['get', 'name']];
+}
+
+function isNameLayer(l) {
+  if (l.type !== 'symbol' || !l.layout || !l.layout['text-field']) return false;
+  var s = JSON.stringify(l.layout['text-field']);
+  return s.indexOf('name') >= 0 && !/\bele\b/.test(s);
+}
+
 window.applyLanguage = function (lang) {
-  var expr = ['coalesce', ['get', 'name:' + lang], ['get', 'name']];
-  var changed = 0;
+  if (!window.map) return;
+  var expr = languageExpr(lang);
   map.getStyle().layers.forEach(function (l) {
-    if (l.type !== 'symbol' || !l.layout || !l.layout['text-field']) return;
-    var s = JSON.stringify(l.layout['text-field']);
-    if (s.indexOf('name') < 0) return;
-    if (/\bele\b/.test(s)) return;
-    map.setLayoutProperty(l.id, 'text-field', expr);
-    changed++;
+    if (isNameLayer(l)) map.setLayoutProperty(l.id, 'text-field', expr);
   });
 };
 
@@ -99,28 +106,114 @@ window.clearDestination = function () {
   if (destinationMarker) destinationMarker.remove();
 };
 
-try {
-  window.map = new maplibregl.Map({
-    container: 'mapContainer',
-    style: CFG.style,
-    center: [CFG.lng, CFG.lat],
-    zoom: CFG.zoom,
-    attributionControl: { compact: true }
-  });
+function prepareStyle(style, lang) {
+  var expr = languageExpr(lang);
+  style.projection = { type: 'globe' };
 
-  map.on('style.load', function () {
-    map.setProjection({ type: 'globe' });
-    window.applyLanguage(CFG.lang);
+  style.layers.forEach(function (l) {
+    if (isNameLayer(l)) l.layout['text-field'] = expr;
   });
-
-  map.on('load', function () {
-    fitMap();
-    Android.onMapReady();
-  });
-
-  map.on('error', function (e) {
-    log('map error: ' + (e.error ? e.error.message : JSON.stringify(e)));
-  });
-} catch (e) {
-  log('EXCEPCION: ' + e.message);
+  return style;
 }
+
+var FALLBACK_OCEAN = '#9ec9ea';
+
+function loadJson(url) {
+  return fetch(url).then(function (r) {
+    if (!r.ok) throw new Error(url + ' ' + r.status);
+    return r.json();
+  });
+}
+
+function addFallback(style, land) {
+  var bg = style.layers[0];
+  if (!bg || bg.type !== 'background') return null;
+  var orig = bg.paint && bg.paint['background-color'];
+  bg.paint = bg.paint || {};
+  bg.paint['background-color'] = FALLBACK_OCEAN;
+  style.sources.kupeFallback = { type: 'geojson', data: land };
+  style.layers.splice(1, 0, {
+    id: 'kupe-fallback-land',
+    type: 'fill',
+    source: 'kupeFallback',
+    paint: {
+      'fill-color': typeof orig === 'string' ? orig : '#f8f4f0',
+      'fill-antialias': false
+    }
+  });
+  return { bgId: bg.id, orig: orig };
+}
+
+function removeFallback(fb) {
+  if (!fb || !map.getLayer('kupe-fallback-land')) return;
+  map.removeLayer('kupe-fallback-land');
+  map.removeSource('kupeFallback');
+  map.setPaintProperty(fb.bgId, 'background-color', fb.orig === undefined ? null : fb.orig);
+}
+
+function startMap(style, fb) {
+  try {
+    var cores = navigator.hardwareConcurrency || 4;
+    maplibregl.setWorkerCount(Math.max(2, Math.min(4, Math.floor(cores / 2))));
+    log('workers=' + maplibregl.getWorkerCount() + ' cores=' + cores);
+
+    window.map = new maplibregl.Map({
+      container: 'mapContainer',
+      style: style,
+      center: [CFG.lng, CFG.lat],
+      zoom: CFG.zoom,
+      pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      fadeDuration: 0,
+      maxTileCacheZoomLevels: 8,
+      refreshExpiredTiles: false,
+      validateStyle: false,
+      attributionControl: { compact: true }
+    });
+
+    var t0 = performance.now();
+    var pending = {};
+    map.on('dataloading', function (e) {
+      if (e.dataType === 'source' && e.tile) {
+        pending[e.tile.tileID.key] = performance.now();
+      }
+    });
+    map.on('data', function (e) {
+      if (e.dataType === 'source' && e.tile && pending[e.tile.tileID.key]) {
+        var c = e.tile.tileID.canonical;
+        log('tile ' + c.z + '/' + c.x + '/' + c.y + ' ' +
+            Math.round(performance.now() - pending[e.tile.tileID.key]) + 'ms');
+        delete pending[e.tile.tileID.key];
+      }
+    });
+    map.once('idle', function () { removeFallback(fb); });
+
+    map.on('style.load', function () {
+      if (map.getProjection().type !== 'globe') map.setProjection({ type: 'globe' });
+    });
+
+    map.once('load', function () {
+      fitMap();
+      Android.onMapReady();
+    });
+
+    map.on('error', function (e) {
+      log('map error: ' + (e.error ? e.error.message : JSON.stringify(e)));
+    });
+  } catch (e) {
+    log('EXCEPCION: ' + e.message);
+  }
+}
+
+Promise.all([
+  loadJson(CFG.style),
+  loadJson('land.geojson').catch(function () { return null; })
+])
+  .then(function (r) {
+    var style = prepareStyle(r[0], CFG.lang);
+    var fb = r[1] ? addFallback(style, r[1]) : null;
+    startMap(style, fb);
+  })
+  .catch(function (e) {
+    log('style fetch falló, usando URL: ' + e.message);
+    startMap(CFG.style, null);
+  });
