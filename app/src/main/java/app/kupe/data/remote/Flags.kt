@@ -3,19 +3,17 @@ package app.kupe.data.remote
 object Flags {
     const val HOST = "flagcdn.com"
     private val VALID_CODE = Regex("^[a-z]{2}(-[a-z]{2,3})?$")
-
-    fun forCountry(iso2: String): String? = url(iso2.lowercase())
-
-    fun forCountryLarge(iso2: String): String? =
-        iso2.lowercase().takeIf { VALID_CODE.matches(it) }?.let { "https://$HOST/h240/$it.png" }
+    private const val ASSET_ROOT = "file:///android_asset/flags"
+    fun forCountry(iso2: String): String? = asset("4x3", iso2.lowercase())
+    fun forCountrySquare(iso2: String): String? = asset("1x1", iso2.lowercase())
 
     fun forLanguage(code: String): String? {
         val normalized = code.lowercase().substringBefore('-').substringBefore('_')
-        return LANGUAGE_TO_FLAG[normalized]?.let(::url)
+        return LANGUAGE_TO_FLAG[normalized]?.let { asset("4x3", it) }
     }
 
-    private fun url(code: String): String? =
-        code.takeIf { VALID_CODE.matches(it) }?.let { "https://$HOST/w160/$it.png" }
+    private fun asset(set: String, code: String): String? =
+        code.takeIf { VALID_CODE.matches(it) }?.let { "$ASSET_ROOT/$set/$it.svg" }
 
     private val LANGUAGE_TO_FLAG = mapOf(
         "en" to "gb", "eng" to "gb", "es" to "es", "spa" to "es", "fr" to "fr", "fra" to "fr", "de" to "de", "deu" to "de",

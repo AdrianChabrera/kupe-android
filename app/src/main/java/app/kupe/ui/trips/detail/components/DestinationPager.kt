@@ -37,7 +37,7 @@ import app.kupe.utils.formatDestinationDate
 
 private val HeaderHeight = 64.dp
 private val DotsAreaHeight = 52.dp
-private val FlagSize = DpSize(width = 86.dp, height = 62.dp)
+private val FlagSize = DpSize(width = 83.dp, height = 62.dp)
 
 @Composable
 fun DestinationsPager(destinations: List<TripDestinationResponse>, pagerState: PagerState) {
@@ -76,7 +76,7 @@ private fun DestinationPage(destination: TripDestinationResponse) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             FlagImage(
-                Flags.forCountryLarge(destination.placeCountryCode),
+                Flags.forCountry(destination.placeCountryCode),
                 Modifier.padding(start = 8.dp),
                 FlagSize,
             )

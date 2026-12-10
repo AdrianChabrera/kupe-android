@@ -41,16 +41,19 @@ fun TripFlags(countryCodes: List<String>, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun FlagBubble(countryCode: String) {
+fun FlagBubble(countryCode: String) {
+    val isNepal = countryCode.equals("NP", ignoreCase = true)
+
     Box(
         modifier = Modifier
             .size(FLAG_SIZE)
-            .clip(CircleShape),
+            .then(if (isNepal) Modifier else Modifier.clip(CircleShape)),
+        contentAlignment = Alignment.Center,
     ) {
         AsyncImage(
-            model = Flags.forCountry(countryCode),
+            model = Flags.forCountrySquare(countryCode),
             contentDescription = null,
-            contentScale = ContentScale.Crop,
+            contentScale = if (isNepal) ContentScale.Fit else ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
         )
     }
