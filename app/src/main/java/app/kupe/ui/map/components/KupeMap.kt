@@ -13,7 +13,9 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
@@ -24,15 +26,18 @@ import app.kupe.BuildConfig
 import okhttp3.Cache
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
 import java.util.Locale
 
-const val DEFAULT_MAP_STYLE = "https://tiles.openfreemap.org/styles/bright"
+const val DEFAULT_MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty"
 
 private const val TAG = "KupeMap"
 private const val MAP_PAGE = "https://appassets.androidplatform.net/assets/kupe-map/index.html"
+
+data class MapMarker(val id: String, val lat: Double, val lng: Double, val upcoming: Boolean = false)
 
 class KupeMapController internal constructor(private val webView: WebView) {
     fun flyTo(lat: Double, lng: Double, zoom: Double) {
@@ -51,10 +56,29 @@ class KupeMapController internal constructor(private val webView: WebView) {
         }
     }
 
-    fun showDestination(lat: Double, lng: Double, zoom: Double = 10.0) {
+    fun showDestination(lat: Double, lng: Double, zoom: Double? = null) {
         webView.post {
             webView.evaluateJavascript(
-                "window.showDestination && window.showDestination($lat,$lng,$zoom);", null
+                "window.showDestination && window.showDestination($lat,$lng,${zoom ?: "undefined"});", null
+            )
+        }
+    }
+
+    fun setMarkers(markers: List<MapMarker>) {
+        val json = JSONArray().apply {
+            markers.forEach {
+                put(
+                    JSONObject()
+                        .put("id", it.id)
+                        .put("lat", it.lat)
+                        .put("lng", it.lng)
+                        .put("upcoming", it.upcoming)
+                )
+            }
+        }
+        webView.post {
+            webView.evaluateJavascript(
+                "window.setVisitedMarkers && window.setVisitedMarkers($json);", null
             )
         }
     }
@@ -66,7 +90,10 @@ class KupeMapController internal constructor(private val webView: WebView) {
     }
 }
 
-private class MapBridge(private val onReady: () -> Unit) {
+private class MapBridge(
+    private val onReady: () -> Unit,
+    private val onMarker: (String) -> Unit,
+) {
     @JavascriptInterface
     fun onMapReady() = onReady()
 
@@ -145,7 +172,9 @@ fun KupeMap(
     language: String = Locale.getDefault().language,
     debug: Boolean = BuildConfig.DEBUG,
     onMapReady: (KupeMapController) -> Unit = {},
+    onMarkerClick: (id: String) -> Unit = {},
 ) {
+    val currentOnMarkerClick by rememberUpdatedState(onMarkerClick)
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val webView = remember { arrayOfNulls<WebView>(1) }
 
@@ -197,7 +226,10 @@ fun KupeMap(
                     }
                 }
                 wv.addJavascriptInterface(
-                    MapBridge { wv.post { onMapReady(KupeMapController(wv)) } },
+                    MapBridge(
+                        onReady = { wv.post { onMapReady(KupeMapController(wv)) } },
+                        onMarker = { id -> wv.post { currentOnMarkerClick(id) } },
+                    ),
                     "Android"
                 )
                 wv.loadUrl(mapUrl(styleUrl, initialLat, initialLng, initialZoom, language, debug))

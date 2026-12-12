@@ -95,12 +95,45 @@ window.applyLanguage = function (lang) {
 
 var destinationMarker = null;
 
+var DESTINATION_ZOOM = 10;
+
+function flyToDestination(lng, lat, zoom) {
+  if (!window.map) return;
+  window.map.flyTo({
+    center: [lng, lat],
+    zoom: (typeof zoom === 'number') ? zoom : DESTINATION_ZOOM,
+    essential: true
+  });
+}
+
 window.showDestination = function (lat, lng, zoom) {
   if (!window.map) return;
   if (!destinationMarker) destinationMarker = new maplibregl.Marker({ color: '#E53935' });
   destinationMarker.setLngLat([lng, lat]).addTo(window.map);
-  window.map.flyTo({ center: [lng, lat], zoom: zoom, essential: true });
+  flyToDestination(lng, lat, zoom);
 };
+
+var visitedMarkers = null;
+var pendingVisited = null;
+
+window.setVisitedMarkers = function (items) {
+  if (visitedMarkers) visitedMarkers.setData(items);
+  else pendingVisited = items;
+};
+
+function setupVisitedMarkers() {
+  visitedMarkers = KupeMarkers.attach(window.map, {
+    clusterMaxZoom: DESTINATION_ZOOM - 1,
+    log: log,
+    onMarkerClick: function (id) {
+      try { Android.onMarkerClick(id); } catch (e) { log('onMarkerClick: ' + e.message); }
+    }
+  });
+  if (pendingVisited) {
+    visitedMarkers.setData(pendingVisited);
+    pendingVisited = null;
+  }
+}
 
 window.clearDestination = function () {
   if (destinationMarker) destinationMarker.remove();
@@ -190,6 +223,8 @@ function startMap(style, fb) {
     map.on('style.load', function () {
       if (map.getProjection().type !== 'globe') map.setProjection({ type: 'globe' });
     });
+
+    setupVisitedMarkers();
 
     map.once('load', function () {
       fitMap();

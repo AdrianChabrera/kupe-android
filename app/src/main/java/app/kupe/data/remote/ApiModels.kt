@@ -130,6 +130,8 @@ data class TripDestinationResponse(
     val placeName: String = "",
     val placeCountryName: String = "",
     val placeCountryCode: String = "",
+    val placeLat: Double,
+    val placeLon: Double,
 ) {
     fun countryName(locale: Locale): String =
         runCatching {

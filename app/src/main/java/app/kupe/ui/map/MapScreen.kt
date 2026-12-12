@@ -35,6 +35,7 @@ import app.kupe.ui.components.KupeButtonStyle
 import app.kupe.ui.map.components.DestinationCard
 import app.kupe.ui.map.components.KupeMap
 import app.kupe.ui.map.components.KupeMapController
+import app.kupe.ui.map.components.MapMarker
 import app.kupe.ui.navigation.MainDestination
 import app.kupe.ui.navigation.MainScaffold
 import app.kupe.ui.theme.Coral
@@ -63,12 +64,22 @@ fun MapScreen(
         else controller.showDestination(place.lat, place.lon)
     }
 
+    LaunchedEffect(Unit) { viewModel.refreshMarkerPlaces() }
+
+    LaunchedEffect(mapController, state.markerPlaces) {
+        val controller = mapController ?: return@LaunchedEffect
+        controller.setMarkers(
+            state.markerPlaces.map { MapMarker(it.place.id, it.place.lat, it.place.lon, it.upcoming) }
+        )
+    }
+
     BackHandler(enabled = selected != null, onBack = viewModel::clearSelection)
 
     MainScaffold(current = MainDestination.Map, onNavigate = onNavigate) {
         KupeMap(
             modifier = Modifier.fillMaxSize(),
             onMapReady = { mapController = it },
+            onMarkerClick = viewModel::selectMarkerPlace,
         )
 
         if (selected == null) {

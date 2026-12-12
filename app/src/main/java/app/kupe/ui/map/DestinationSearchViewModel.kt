@@ -27,9 +27,15 @@ data class SelectedDestination(
     val visited: Boolean? = null,
 )
 
+data class MarkerPlace(
+    val place: Place,
+    val upcoming: Boolean,
+)
+
 data class DestinationSearchState(
     val search: SearchState<Place> = SearchState(),
     val selected: SelectedDestination? = null,
+    val markerPlaces: List<MarkerPlace> = emptyList(),
 )
 
 class DestinationSearchViewModel(
@@ -43,6 +49,7 @@ class DestinationSearchViewModel(
     private var language: String = Locale.getDefault().language
     private var searchJob: Job? = null
     private var visitedJob: Job? = null
+    private var markerPlacesJob: Job? = null
 
     fun onLocaleChange(locale: Locale) {
         if (locale.language == language) return
@@ -76,7 +83,7 @@ class DestinationSearchViewModel(
     fun select(place: Place) {
         searchJob?.cancel()
         visitedJob?.cancel()
-        _state.update { DestinationSearchState(selected = SelectedDestination(place)) }
+        _state.update { it.copy(search = SearchState(), selected = SelectedDestination(place)) }
         visitedJob = viewModelScope.launch {
             trips.destinations().onSuccess { destinations ->
                 val today = todayIso()
@@ -91,6 +98,39 @@ class DestinationSearchViewModel(
                 }
             }
         }
+    }
+
+    fun refreshMarkerPlaces() {
+        markerPlacesJob?.cancel()
+        markerPlacesJob = viewModelScope.launch {
+            trips.destinations().onSuccess { destinations ->
+                val today = todayIso()
+                val places = destinations
+                    .groupBy { it.placeId.lowercase(Locale.ROOT) }
+                    .values
+                    .mapNotNull { group ->
+                        val withCoords = group.firstOrNull { it.placeLat != null && it.placeLon != null }
+                            ?: return@mapNotNull null
+                        MarkerPlace(
+                            place = Place(
+                                id = withCoords.placeId,
+                                translatedName = withCoords.placeName,
+                                countryIso2 = withCoords.placeCountryCode,
+                                lat = withCoords.placeLat!!,
+                                lon = withCoords.placeLon!!,
+                            ),
+                            upcoming = group.none { it.startDate <= today },
+                        )
+                    }
+                _state.update { it.copy(markerPlaces = places) }
+            }
+        }
+    }
+
+    fun selectMarkerPlace(placeId: String) {
+        _state.value.markerPlaces
+            .firstOrNull { it.place.id.equals(placeId, ignoreCase = true) }
+            ?.let { select(it.place) }
     }
 
     fun clearSelection() {
