@@ -85,7 +85,7 @@ class DestinationSearchViewModel(
         visitedJob?.cancel()
         _state.update { it.copy(search = SearchState(), selected = SelectedDestination(place)) }
         visitedJob = viewModelScope.launch {
-            trips.destinations().onSuccess { destinations ->
+            trips.destinations(language).onSuccess { destinations ->
                 val today = todayIso()
                 val visited = destinations.any {
                     it.placeId.equals(place.id, ignoreCase = true) && it.startDate <= today
@@ -103,7 +103,7 @@ class DestinationSearchViewModel(
     fun refreshMarkerPlaces() {
         markerPlacesJob?.cancel()
         markerPlacesJob = viewModelScope.launch {
-            trips.destinations().onSuccess { destinations ->
+            trips.destinations(language).onSuccess { destinations ->
                 val today = todayIso()
                 val places = destinations
                     .groupBy { it.placeId.lowercase(Locale.ROOT) }

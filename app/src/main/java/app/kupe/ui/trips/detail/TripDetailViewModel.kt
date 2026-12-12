@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 data class TripDetailState(
     val trip: TripDetailResponse? = null,
@@ -40,7 +41,7 @@ class TripDetailViewModel(
         val hasData = _state.value.trip != null
         _state.update { it.copy(isLoading = !hasData, errorRes = null) }
         loadJob = viewModelScope.launch {
-            trips.trip(tripId).fold(
+            trips.trip(tripId, Locale.getDefault().language).fold(
                 onSuccess = { trip ->
                     _state.update {
                         it.copy(

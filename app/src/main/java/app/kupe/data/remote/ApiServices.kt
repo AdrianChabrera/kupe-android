@@ -49,16 +49,22 @@ interface TripsApi {
     suspend fun listTrips(): List<TripSummaryResponse>
 
     @GET("api/trips/{tripId}")
-    suspend fun trip(@Path("tripId") tripId: String): TripDetailResponse
+    suspend fun trip(
+        @Path("tripId") tripId: String,
+        @Query("language") language: String?,
+    ): TripDetailResponse
 
     @POST("api/trips")
     suspend fun createTrip(@Body body: TripRequest): TripResponse
 
     @GET("api/trips/destinations")
-    suspend fun destinations(): List<TripDestinationResponse>
+    suspend fun destinations(@Query("language") language: String?): List<TripDestinationResponse>
 
     @GET("api/trips/{tripId}/destinations")
-    suspend fun tripDestinations(@Path("tripId") tripId: String): List<TripDestinationResponse>
+    suspend fun tripDestinations(
+        @Path("tripId") tripId: String,
+        @Query("language") language: String?,
+    ): List<TripDestinationResponse>
 
     @POST("api/trips/destinations/add-destination")
     suspend fun addDestination(@Body body: AddDestinationRequest): TripDestinationResponse

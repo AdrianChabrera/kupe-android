@@ -98,6 +98,9 @@ private class MapBridge(
     fun onMapReady() = onReady()
 
     @JavascriptInterface
+    fun onMarkerClick(id: String) = onMarker(id)
+
+    @JavascriptInterface
     fun log(msg: String) {
         Log.d(TAG, "js: $msg")
     }

@@ -15,7 +15,8 @@ class TripsRepository(private val api: TripsApi) {
 
     suspend fun listTrips(): Result<List<TripSummaryResponse>> = safeCall { api.listTrips() }
 
-    suspend fun trip(tripId: String): Result<TripDetailResponse> = safeCall { api.trip(tripId) }
+    suspend fun trip(tripId: String, language: String?): Result<TripDetailResponse> =
+        safeCall { api.trip(tripId, language) }
 
     suspend fun createTrip(
         name: String,
@@ -31,8 +32,8 @@ class TripsRepository(private val api: TripsApi) {
         )
     }
 
-    suspend fun tripDestinations(tripId: String): Result<List<TripDestinationResponse>> =
-        safeCall { api.tripDestinations(tripId) }
+    suspend fun tripDestinations(tripId: String, language: String?): Result<List<TripDestinationResponse>> =
+        safeCall { api.tripDestinations(tripId, language) }
 
     suspend fun addDestination(
         tripId: String, placeId: String, startIso: String, endIso: String,
@@ -40,7 +41,8 @@ class TripsRepository(private val api: TripsApi) {
         api.addDestination(AddDestinationRequest(tripId, placeId, startIso, endIso))
     }
 
-    suspend fun destinations(): Result<List<TripDestinationResponse>> = safeCall { api.destinations() }
+    suspend fun destinations(language: String?): Result<List<TripDestinationResponse>> =
+        safeCall { api.destinations(language) }
 
     suspend fun occupiedDates(): Result<List<OccupiedDatesResponse>> = safeCall { api.occupiedDates() }
 }
