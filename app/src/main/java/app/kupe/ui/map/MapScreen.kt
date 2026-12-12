@@ -32,10 +32,11 @@ import app.kupe.data.remote.Flags
 import app.kupe.ui.auth.SearchPicker
 import app.kupe.ui.components.KupeButton
 import app.kupe.ui.components.KupeButtonStyle
-import app.kupe.ui.map.components.DestinationCard
 import app.kupe.ui.map.components.KupeMap
 import app.kupe.ui.map.components.KupeMapController
 import app.kupe.ui.map.components.MapMarker
+import app.kupe.ui.map.components.NotVisitedDestinationCard
+import app.kupe.ui.map.components.VisitedDestinationCard
 import app.kupe.ui.navigation.MainDestination
 import app.kupe.ui.navigation.MainScaffold
 import app.kupe.ui.theme.Coral
@@ -47,6 +48,7 @@ fun MapScreen(
     onCreateTrip: () -> Unit,
     onLogout: () -> Unit,
     onNavigate: (MainDestination) -> Unit,
+    onTripDetails: (tripId: String) -> Unit,
     onCountryOverview: (countryIso2: String) -> Unit = {}, // TODO: navigate once the screen exists
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -133,14 +135,31 @@ fun MapScreen(
             }
         } else {
             val place = selected.place
-            DestinationCard(
-                title = place.displayLabel(locale),
-                visited = selected.visited,
-                flagUrl = Flags.forCountry(place.countryIso2),
-                onClose = viewModel::clearSelection,
-                onCountryOverview = { onCountryOverview(place.countryIso2) },
-                modifier = Modifier.align(Alignment.TopCenter),
-            )
+            val tripDestinations = state.tripDestinations
+            val currentDestinationId = selected.currentDestinationId
+            if (tripDestinations != null && currentDestinationId != null) {
+                VisitedDestinationCard(
+                    trip = tripDestinations,
+                    currentDestinationId = currentDestinationId,
+                    visitsByPlace = state.visitsByPlace,
+                    onDestinationFocused = viewModel::focusDestination,
+                    onVisitSelected = viewModel::selectVisit,
+                    onClose = viewModel::clearSelection,
+                    onTripDetails = onTripDetails,
+                    onCountryOverview = onCountryOverview,
+                    modifier = Modifier.align(Alignment.TopCenter),
+                )
+            } else {
+                val visits = state.visitsByPlace[placeKey(place.id)]
+                NotVisitedDestinationCard(
+                    title = place.displayLabel(locale),
+                    visited = if (visits != null && visits.isEmpty()) false else null,
+                    flagUrl = Flags.forCountry(place.countryIso2),
+                    onClose = viewModel::clearSelection,
+                    onCountryOverview = { onCountryOverview(place.countryIso2) },
+                    modifier = Modifier.align(Alignment.TopCenter),
+                )
+            }
         }
     }
 }

@@ -29,10 +29,10 @@ import app.kupe.ui.components.KupeButton
 import app.kupe.ui.theme.Ink
 import app.kupe.ui.theme.Rose50
 
-private val DestinationCardSurface = Rose50.copy(alpha = 0.92f)
+internal val DestinationCardSurface = Rose50.copy(alpha = 0.92f)
 
 @Composable
-fun DestinationCard(
+fun NotVisitedDestinationCard(
     title: String,
     visited: Boolean?,
     flagUrl: String?,

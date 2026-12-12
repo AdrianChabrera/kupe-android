@@ -5,26 +5,30 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import app.kupe.data.remote.DestinationStatus
+import app.kupe.data.remote.DestinationVisitResponse
 import app.kupe.data.remote.Place
+import app.kupe.data.remote.TripDestinationResponse
 import app.kupe.data.repository.GeoRepository
 import app.kupe.data.repository.TripsRepository
 import app.kupe.di.AppContainer
 import app.kupe.ui.auth.SearchState
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
 
 data class SelectedDestination(
     val place: Place,
-    val visited: Boolean? = null,
+    val currentDestinationId: String? = null,
 )
 
 data class MarkerPlace(
@@ -32,11 +36,20 @@ data class MarkerPlace(
     val upcoming: Boolean,
 )
 
+data class TripDestinations(
+    val tripId: String,
+    val items: List<TripDestinationResponse>,
+)
+
 data class DestinationSearchState(
     val search: SearchState<Place> = SearchState(),
     val selected: SelectedDestination? = null,
     val markerPlaces: List<MarkerPlace> = emptyList(),
+    val tripDestinations: TripDestinations? = null,
+    val visitsByPlace: Map<String, List<DestinationVisitResponse>> = emptyMap(),
 )
+
+fun placeKey(placeId: String): String = placeId.lowercase(Locale.ROOT)
 
 class DestinationSearchViewModel(
     private val geo: GeoRepository,
@@ -48,12 +61,15 @@ class DestinationSearchViewModel(
 
     private var language: String = Locale.getDefault().language
     private var searchJob: Job? = null
-    private var visitedJob: Job? = null
+    private var cardJob: Job? = null
     private var markerPlacesJob: Job? = null
+    private val tripDestinationsCache = HashMap<String, TripDestinations>()
 
     fun onLocaleChange(locale: Locale) {
         if (locale.language == language) return
         language = locale.language
+        tripDestinationsCache.clear()
+        refreshMarkerPlaces()
         val query = _state.value.search.query
         if (query.isNotBlank()) onQueryChange(query)
     }
@@ -82,46 +98,39 @@ class DestinationSearchViewModel(
 
     fun select(place: Place) {
         searchJob?.cancel()
-        visitedJob?.cancel()
-        _state.update { it.copy(search = SearchState(), selected = SelectedDestination(place)) }
-        visitedJob = viewModelScope.launch {
-            trips.destinations(language).onSuccess { destinations ->
-                val today = todayIso()
-                val visited = destinations.any {
-                    it.placeId.equals(place.id, ignoreCase = true) && it.startDate <= today
-                }
-                _state.update { s ->
-                    val current = s.selected
-                    if (current != null && current.place.id == place.id) {
-                        s.copy(selected = current.copy(visited = visited))
-                    } else s
-                }
-            }
+        cardJob?.cancel()
+        tripDestinationsCache.clear()
+        _state.update {
+            it.copy(
+                search = SearchState(),
+                selected = SelectedDestination(place),
+                tripDestinations = null,
+                visitsByPlace = emptyMap(),
+            )
+        }
+        cardJob = viewModelScope.launch {
+            val visits = fetchVisits(place.id) ?: return@launch
+            val visit = defaultVisit(visits) ?: return@launch
+            showVisit(place.id, visit)
         }
     }
 
     fun refreshMarkerPlaces() {
         markerPlacesJob?.cancel()
         markerPlacesJob = viewModelScope.launch {
-            trips.destinations(language).onSuccess { destinations ->
-                val today = todayIso()
-                val places = destinations
-                    .groupBy { it.placeId.lowercase(Locale.ROOT) }
-                    .values
-                    .mapNotNull { group ->
-                        val withCoords = group.firstOrNull { it.placeLat != null && it.placeLon != null }
-                            ?: return@mapNotNull null
-                        MarkerPlace(
-                            place = Place(
-                                id = withCoords.placeId,
-                                translatedName = withCoords.placeName,
-                                countryIso2 = withCoords.placeCountryCode,
-                                lat = withCoords.placeLat!!,
-                                lon = withCoords.placeLon!!,
-                            ),
-                            upcoming = group.none { it.startDate <= today },
-                        )
-                    }
+            trips.visitedDestinations(language).onSuccess { markers ->
+                val places = markers.map {
+                    MarkerPlace(
+                        place = Place(
+                            id = it.placeId,
+                            translatedName = it.name,
+                            countryIso2 = it.countryCode,
+                            lat = it.lat,
+                            lon = it.lon,
+                        ),
+                        upcoming = it.status == DestinationStatus.UPCOMING,
+                    )
+                }
                 _state.update { it.copy(markerPlaces = places) }
             }
         }
@@ -133,12 +142,85 @@ class DestinationSearchViewModel(
             ?.let { select(it.place) }
     }
 
-    fun clearSelection() {
-        visitedJob?.cancel()
-        _state.update { it.copy(selected = null) }
+    fun focusDestination(destination: TripDestinationResponse) {
+        val state = _state.value
+        val selected = state.selected ?: return
+        if (selected.currentDestinationId == destination.id) return
+        if (state.tripDestinations?.items?.any { it.id == destination.id } != true) return
+        _state.update {
+            it.copy(
+                selected = SelectedDestination(
+                    place = Place(
+                        id = destination.placeId,
+                        translatedName = destination.placeName,
+                        countryIso2 = destination.placeCountryCode,
+                        lat = destination.placeLat,
+                        lon = destination.placeLon,
+                    ),
+                    currentDestinationId = destination.id,
+                ),
+            )
+        }
+        if (!state.visitsByPlace.containsKey(placeKey(destination.placeId))) {
+            viewModelScope.launch { fetchVisits(destination.placeId) }
+        }
     }
 
-    private fun todayIso(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+    fun selectVisit(visit: DestinationVisitResponse) {
+        val state = _state.value
+        val selected = state.selected ?: return
+        if (selected.currentDestinationId == visit.destinationId) return
+        _state.update { it.copy(selected = selected.copy(currentDestinationId = visit.destinationId)) }
+        if (state.tripDestinations?.tripId != visit.tripId) {
+            cardJob?.cancel()
+            cardJob = viewModelScope.launch { loadTripDestinations(visit.tripId) }
+        }
+    }
+
+    fun clearSelection() {
+        cardJob?.cancel()
+        _state.update { it.copy(selected = null, tripDestinations = null, visitsByPlace = emptyMap()) }
+    }
+
+    private suspend fun showVisit(placeId: String, visit: DestinationVisitResponse) {
+        _state.update { s ->
+            val selected = s.selected
+            if (selected != null && selected.place.id.equals(placeId, ignoreCase = true)) {
+                s.copy(selected = selected.copy(currentDestinationId = visit.destinationId))
+            } else s
+        }
+        loadTripDestinations(visit.tripId)
+    }
+
+    private suspend fun fetchVisits(placeId: String): List<DestinationVisitResponse>? {
+        _state.value.visitsByPlace[placeKey(placeId)]?.let { return it }
+        val visits = trips.destinationVisits(placeId).getOrNull()
+            ?.sortedWith(compareBy({ it.startDate }, { it.endDate }))
+            ?: return null
+        _state.update { it.copy(visitsByPlace = it.visitsByPlace + (placeKey(placeId) to visits)) }
+        return visits
+    }
+
+    private suspend fun loadTripDestinations(tripId: String) {
+        val loaded = tripDestinationsCache[tripId]
+            ?: trips.tripDestinations(tripId, language).getOrNull()?.let { list ->
+                TripDestinations(tripId, list.sortedWith(compareBy({ it.startDate }, { it.endDate })))
+            }?.also { tripDestinationsCache[tripId] = it }
+            ?: return
+        _state.update { it.copy(tripDestinations = loaded) }
+        prefetchVisits(loaded.items)
+    }
+
+    private suspend fun prefetchVisits(items: List<TripDestinationResponse>) = coroutineScope {
+        items.map { it.placeId }
+            .distinctBy(::placeKey)
+            .filterNot { _state.value.visitsByPlace.containsKey(placeKey(it)) }
+            .map { id -> async { fetchVisits(id) } }
+            .awaitAll()
+    }
+
+    private fun defaultVisit(visits: List<DestinationVisitResponse>): DestinationVisitResponse? =
+        visits.lastOrNull { it.status == DestinationStatus.VISITED } ?: visits.firstOrNull()
 
     companion object {
         private const val MAX_QUERY_LENGTH = 100

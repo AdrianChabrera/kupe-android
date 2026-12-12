@@ -141,6 +141,7 @@ fun KupeApp(container: AppContainer) {
                 onCreateTrip = { navController.navigate(Routes.CREATE_TRIP) },
                 onLogout = { scope.launch { auth.logout() } },
                 onNavigate = navigateMain,
+                onTripDetails = { tripId -> navController.navigate(Routes.tripDetail(tripId)) },
             )
         }
         composable(Routes.TRIPS) {

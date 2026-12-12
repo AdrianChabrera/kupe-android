@@ -19,6 +19,9 @@
         <string name="destination_not_travelled">Todavía no has viajado aquí</string>
         <string name="destination_travelled">Ya has viajado aquí</string>
         <string name="destination_country_overview">Resumen del país</string>
+        <string name="destination_view_trip_details">Detalles del viaje</string>
+        <string name="visit_number">%1$dª visita</string>
+        <string name="visit_upcoming">Futura visita</string>
         <string name="action_close">Cerrar</string>
 
         <!-- Trips -->

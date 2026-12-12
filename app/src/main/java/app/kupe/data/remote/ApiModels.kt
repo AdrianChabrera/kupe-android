@@ -1,6 +1,14 @@
 package app.kupe.data.remote
 
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.jsonPrimitive
 import java.util.Locale
 
 @Serializable
@@ -140,6 +148,43 @@ data class TripDestinationResponse(
             ?.takeIf { it.isNotBlank() && !it.equals(placeCountryCode, ignoreCase = true) }
             ?: placeCountryName.ifBlank { placeCountryCode.uppercase(Locale.ROOT) }
 }
+
+@Serializable(with = DestinationStatusSerializer::class)
+enum class DestinationStatus { VISITED, UPCOMING }
+
+object DestinationStatusSerializer : KSerializer<DestinationStatus> {
+    override val descriptor: SerialDescriptor =
+        PrimitiveSerialDescriptor("DestinationStatus", PrimitiveKind.STRING)
+
+    override fun deserialize(decoder: Decoder): DestinationStatus {
+        val raw = (decoder as? JsonDecoder)?.decodeJsonElement()?.jsonPrimitive?.content
+            ?: decoder.decodeString()
+        return if (raw.equals("Upcoming", ignoreCase = true)) DestinationStatus.UPCOMING
+        else DestinationStatus.VISITED
+    }
+
+    override fun serialize(encoder: Encoder, value: DestinationStatus) = encoder.encodeString(value.name)
+}
+
+@Serializable
+data class VisitedDestinationResponse(
+    val placeId: String,
+    val name: String,
+    val countryCode: String,
+    val lat: Double,
+    val lon: Double,
+    val status: DestinationStatus,
+)
+
+@Serializable
+data class DestinationVisitResponse(
+    val destinationId: String,
+    val tripId: String,
+    val tripName: String,
+    val startDate: String,
+    val endDate: String,
+    val status: DestinationStatus,
+)
 
 @Serializable
 data class TripDetailResponse(

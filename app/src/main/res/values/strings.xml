@@ -20,6 +20,9 @@
     <string name="destination_not_travelled">You haven\'t travelled here yet</string>
     <string name="destination_travelled">You\'ve travelled here</string>
     <string name="destination_country_overview">Country overview</string>
+    <string name="destination_view_trip_details">View trip details</string>
+    <string name="visit_number">%1$dº visit</string>
+    <string name="visit_upcoming">Upcoming visit</string>
     <string name="action_close">Close</string>
 
     <!-- Trips -->
