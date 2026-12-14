@@ -1,6 +1,7 @@
     <resources>
         <!-- General -->
         <string name="work_in_progress">Funcionalidad en progreso</string>
+        <string name="destination_date_pattern_short">dd MMM yyyy</string>
 
         <!-- Welcome / login / home -->
         <string name="welcome_tagline">Página de bienvenida\nPendiente de diseño</string>
@@ -64,6 +65,13 @@
         <string name="error_destination_required">Selecciona un destino</string>
         <string name="error_destination_end_before_start">La fecha de fin debe ser igual o posterior a la de inicio</string>
         <string name="error_destination_dates_not_adjacent">Las fechas deben estar justo a continuación de las del viaje</string>
+        <string name="error_destination_dates_not_contiguous">Los destinos deben ser consecutivos: cada uno debe empezar el día en que termina el anterior o el día siguiente</string>
+        <string name="error_destination_dates_required">Selecciona las fechas de inicio y fin</string>
+        <string name="edit_trip_title">Editar viaje</string>
+        <string name="edit_destination_title">Editar destino</string>
+        <string name="label_destinations">Destinos</string>
+        <string name="edit_trip_no_destinations">Este viaje todavía no tiene destinos</string>
+        <string name="action_save">Guardar</string>
 
         <!-- Registration shell -->
         <string name="register_title">Crear cuenta</string>

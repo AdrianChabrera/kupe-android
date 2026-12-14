@@ -1,7 +1,6 @@
 package app.kupe.ui.trips.create
 
 import androidx.activity.compose.BackHandler
-import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -20,18 +18,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kupe.R
-import app.kupe.data.remote.TripVisibility
 import app.kupe.ui.components.FormError
 import app.kupe.ui.components.KupeButton
-import app.kupe.ui.components.KupeChoiceChips
-import app.kupe.ui.components.KupeTextField
 import app.kupe.ui.components.KupeTopBar
-import app.kupe.ui.theme.Coral
 import app.kupe.ui.trips.TripValidators
+import app.kupe.ui.trips.components.TripFormFields
 
 @Composable
 fun CreateTripScreen(
@@ -72,36 +66,16 @@ fun CreateTripScreen(
         ) {
             Text(stringResource(R.string.create_trip_prompt), style = MaterialTheme.typography.bodyMedium)
 
-            KupeTextField(
-                label = stringResource(R.string.label_trip_name),
-                value = state.name,
-                onValueChange = viewModel::onNameChange,
+            TripFormFields(
+                name = state.name,
+                description = state.description,
+                visibility = state.visibility,
+                onNameChange = viewModel::onNameChange,
+                onDescriptionChange = viewModel::onDescriptionChange,
+                onVisibilityChange = viewModel::onVisibilityChange,
                 enabled = formEnabled,
-                error = nameError,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-            )
-            KupeTextField(
-                label = stringResource(R.string.label_trip_description),
-                value = state.description,
-                onValueChange = viewModel::onDescriptionChange,
-                enabled = formEnabled,
-                error = descriptionError,
-                singleLine = false,
-                minLines = 3,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Default),
-            )
-
-            Text(
-                text = stringResource(R.string.label_trip_visibility),
-                style = MaterialTheme.typography.labelMedium,
-                color = Coral,
-            )
-            KupeChoiceChips(
-                options = listOf(TripVisibility.Private, TripVisibility.Public),
-                selected = state.visibility,
-                onSelect = viewModel::onVisibilityChange,
-                label = { stringResource(it.labelRes()) },
-                enabled = formEnabled,
+                nameError = nameError,
+                descriptionError = descriptionError,
             )
 
             FormError(state.errorRes)
@@ -113,10 +87,4 @@ fun CreateTripScreen(
             loading = state.isLoading,
         )
     }
-}
-
-@StringRes
-private fun TripVisibility.labelRes(): Int = when (this) {
-    TripVisibility.Public -> R.string.trip_visibility_public
-    TripVisibility.Private -> R.string.trip_visibility_private
 }

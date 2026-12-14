@@ -40,6 +40,7 @@ fun KupeTopBar(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     backEnabled: Boolean = true,
+    centerTitle: Boolean = true,
 ) {
     Box(modifier = modifier.fillMaxWidth().heightIn(min = 56.dp)) {
         KupeBackButton(
@@ -51,10 +52,12 @@ fun KupeTopBar(
             text = title,
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
+            textAlign = if (centerTitle) TextAlign.Center else TextAlign.Start,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.align(Alignment.Center).padding(horizontal = 52.dp),
+            modifier = Modifier
+                .align(if (centerTitle) Alignment.Center else Alignment.CenterStart)
+                .padding(horizontal = 52.dp),
         )
     }
 }

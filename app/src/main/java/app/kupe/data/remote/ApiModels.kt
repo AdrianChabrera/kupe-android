@@ -213,10 +213,25 @@ data class TripSummaryResponse(
 
 @Serializable
 data class AddDestinationRequest(
-    val tripId: String,
     val placeId: String,
     val startDate: String,
     val endDate: String,
+)
+
+@Serializable
+data class TripDestinationEditRequest(
+    val destinationId: String? = null,
+    val placeId: String,
+    val startDate: String,
+    val endDate: String,
+)
+
+@Serializable
+data class TripEditRequest(
+    val name: String,
+    val description: String? = null,
+    val visibility: TripVisibility? = null,
+    val destinations: List<TripDestinationEditRequest>? = null,
 )
 
 @Serializable
@@ -243,12 +258,14 @@ object ErrorCodes {
     const val TRAVEL_INTEREST_NOT_FOUND = "TRAVEL_INTEREST_NOT_FOUND"
     const val INVALID_DESTINATION_DATES = "INVALID_DESTINATION_DATES"
     const val DESTINATION_DATES_OVERLAP = "DESTINATION_DATES_OVERLAP"
+    const val DUPLICATED_DESTINATIONS_IN_REQUEST = "DUPLICATED_DESTINATIONS_IN_REQUEST"
 
 
     val ALL = setOf(
         COUNTRY_NOT_FOUND, EMAIL_ALREADY_EXISTS, EXTERNAL_EMAIL_CONFLICT, EXTERNAL_EMAIL_NOT_VERIFIED,
         EXTERNAL_IDENTITY_ALREADY_LINKED, INVALID_CREDENTIALS, INVALID_EXTERNAL_TOKEN, INVALID_REFRESH_TOKEN,
         INVALID_REGISTRATION_TOKEN, LANGUAGE_NOT_FOUND, UNSUPPORTED_EXTERNAL_PROVIDER, USERNAME_ALREADY_EXISTS,
-        TRAVEL_STYLE_NOT_FOUND, TRAVEL_INTEREST_NOT_FOUND, INVALID_DESTINATION_DATES, DESTINATION_DATES_OVERLAP
+        TRAVEL_STYLE_NOT_FOUND, TRAVEL_INTEREST_NOT_FOUND, INVALID_DESTINATION_DATES, DESTINATION_DATES_OVERLAP,
+        DUPLICATED_DESTINATIONS_IN_REQUEST,
     )
 }

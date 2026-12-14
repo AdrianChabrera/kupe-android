@@ -5,7 +5,9 @@ import app.kupe.data.remote.AddDestinationRequest
 import app.kupe.data.remote.DestinationVisitResponse
 import app.kupe.data.remote.OccupiedDatesResponse
 import app.kupe.data.remote.TripDetailResponse
+import app.kupe.data.remote.TripDestinationEditRequest
 import app.kupe.data.remote.TripDestinationResponse
+import app.kupe.data.remote.TripEditRequest
 import app.kupe.data.remote.TripRequest
 import app.kupe.data.remote.TripResponse
 import app.kupe.data.remote.TripSummaryResponse
@@ -34,13 +36,33 @@ class TripsRepository(private val api: TripsApi) {
         )
     }
 
+    suspend fun editTrip(
+        tripId: String,
+        name: String,
+        description: String,
+        visibility: TripVisibility,
+        destinations: List<TripDestinationEditRequest>?,
+        language: String?,
+    ): Result<TripDetailResponse> = safeCall {
+        api.editTrip(
+            tripId,
+            TripEditRequest(
+                name = name.trim(),
+                description = description.trim().ifEmpty { null },
+                visibility = visibility,
+                destinations = destinations,
+            ),
+            language,
+        )
+    }
+
     suspend fun tripDestinations(tripId: String, language: String?): Result<List<TripDestinationResponse>> =
         safeCall { api.tripDestinations(tripId, language) }
 
     suspend fun addDestination(
         tripId: String, placeId: String, startIso: String, endIso: String,
     ): Result<TripDestinationResponse> = safeCall {
-        api.addDestination(AddDestinationRequest(tripId, placeId, startIso, endIso))
+        api.addDestination(tripId, AddDestinationRequest(placeId, startIso, endIso))
     }
 
     suspend fun visitedDestinations(language: String?): Result<List<VisitedDestinationResponse>> =

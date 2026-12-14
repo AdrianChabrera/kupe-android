@@ -17,9 +17,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-private const val NAME_MAX = 255
-private const val DESCRIPTION_MAX = 1000
-
 data class CreateTripState(
     val name: String = "",
     val description: String = "",
@@ -35,8 +32,8 @@ class CreateTripViewModel(private val trips: TripsRepository) : ViewModel() {
     private val _state = MutableStateFlow(CreateTripState())
     val state: StateFlow<CreateTripState> = _state.asStateFlow()
 
-    fun onNameChange(value: String) = _state.update { it.copy(name = value.take(NAME_MAX), errorRes = null) }
-    fun onDescriptionChange(value: String) = _state.update { it.copy(description = value.take(DESCRIPTION_MAX), errorRes = null) }
+    fun onNameChange(value: String) = _state.update { it.copy(name = value.take(TripValidators.NAME_MAX), errorRes = null) }
+    fun onDescriptionChange(value: String) = _state.update { it.copy(description = value.take(TripValidators.DESCRIPTION_MAX), errorRes = null) }
     fun onVisibilityChange(value: TripVisibility) = _state.update { it.copy(visibility = value, errorRes = null) }
 
     fun createTrip() {

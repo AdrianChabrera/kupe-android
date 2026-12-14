@@ -2,6 +2,7 @@
     <string name="app_name" translatable="false">Kupe</string>
     <!-- General -->
     <string name="work_in_progress">Work in progress</string>
+    <string name="destination_date_pattern_short">MMM d, yyyy</string>
 
     <!-- Welcome / login / home -->
     <string name="welcome_tagline">Welcome page\nTo be designed</string>
@@ -63,6 +64,13 @@
     <string name="error_destination_required">Select a destination</string>
     <string name="error_destination_end_before_start">The end date must be on or after the start date</string>
     <string name="error_destination_dates_not_adjacent">The dates must be right next to the current trip dates</string>
+    <string name="error_destination_dates_not_contiguous">Destinations must be consecutive: each one must start on the day the previous one ends or the day after</string>
+    <string name="error_destination_dates_required">Select the start and end dates</string>
+    <string name="edit_trip_title">Edit trip</string>
+    <string name="edit_destination_title">Edit destination</string>
+    <string name="label_destinations">Destinations</string>
+    <string name="edit_trip_no_destinations">This trip has no destinations yet</string>
+    <string name="action_save">Save</string>
 
     <!-- Registration shell -->
     <string name="register_title">Create account</string>

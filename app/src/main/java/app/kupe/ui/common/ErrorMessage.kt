@@ -16,7 +16,7 @@ fun Throwable.toMessageRes(): Int {
         ErrorCodes.INVALID_EXTERNAL_TOKEN -> R.string.error_google_failed
         ErrorCodes.EXTERNAL_EMAIL_NOT_VERIFIED -> R.string.error_google_unverified
         ErrorCodes.EXTERNAL_EMAIL_CONFLICT, ErrorCodes.EXTERNAL_IDENTITY_ALREADY_LINKED -> R.string.error_google_conflict
-        ErrorCodes.INVALID_DESTINATION_DATES -> R.string.error_destination_dates_not_adjacent
+        ErrorCodes.INVALID_DESTINATION_DATES -> R.string.error_destination_dates_not_contiguous
         ErrorCodes.DESTINATION_DATES_OVERLAP -> R.string.error_destination_dates_overlap
         else -> when (error.kind) {
             ApiException.Kind.NETWORK -> R.string.error_network

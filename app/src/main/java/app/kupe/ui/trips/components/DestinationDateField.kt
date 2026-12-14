@@ -1,4 +1,4 @@
-package app.kupe.ui.trips.destinations.components
+package app.kupe.ui.trips.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -26,7 +26,7 @@ import app.kupe.utils.DayRange
 import app.kupe.utils.toDisplayDate
 
 @Composable
-fun AddDestinationDateField(
+fun DestinationDateField(
     label: String,
     millis: Long?,
     enabled: Boolean,

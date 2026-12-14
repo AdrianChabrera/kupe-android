@@ -49,6 +49,7 @@ import app.kupe.ui.trips.destinations.AddDestinationViewModel
 import app.kupe.ui.trips.detail.TripDetailScreen
 import app.kupe.ui.trips.detail.TripDetailViewModel
 import app.kupe.ui.trips.edit.EditTripScreen
+import app.kupe.ui.trips.edit.EditTripViewModel
 import app.kupe.ui.welcome.WelcomeScreen
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -185,8 +186,17 @@ fun KupeApp(container: AppContainer) {
         composable(
             route = Routes.EDIT_TRIP,
             arguments = listOf(navArgument(Routes.TRIP_ID_ARG) { type = NavType.StringType }),
-        ) {
-            EditTripScreen(onBack = { navController.popBackStack() })
+        ) { entry ->
+            val tripId = entry.arguments?.getString(Routes.TRIP_ID_ARG).orEmpty()
+            val vm: EditTripViewModel = viewModel(factory = EditTripViewModel.factory(container, tripId))
+            val searchVm: DestinationSearchViewModel = viewModel(factory = DestinationSearchViewModel.factory(container))
+            EditTripScreen(
+                viewModel = vm,
+                searchViewModel = searchVm,
+                onBack = { navController.popBackStack() },
+                onSaved = { navController.popBackStack() },
+                onNavigate = navigateMain,
+            )
         }
         composable(
             route = Routes.ADD_DESTINATION,

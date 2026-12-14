@@ -6,6 +6,9 @@ import app.kupe.utils.DAY_MS
 import app.kupe.utils.DayRange
 
 object TripValidators {
+    const val NAME_MAX = 255
+    const val DESCRIPTION_MAX = 1000
+
     @StringRes
     fun tripName(value: String): Int? = when {
         value.isBlank() -> R.string.error_trip_name_required
@@ -38,6 +41,25 @@ object TripValidators {
         return if (adjacent) null else R.string.error_destination_dates_not_adjacent
     }
 
+    @StringRes
+    fun destinationRanges(ranges: List<DayRange>, otherTrips: List<DayRange>): Int? {
+        if (ranges.isEmpty()) return null
+        if (ranges.any { it.end < it.start }) return R.string.error_destination_end_before_start
 
+        val ordered = ranges.sortedWith(compareBy({ it.start }, { it.end }))
+        for (i in 1 until ordered.size) {
+            val prev = ordered[i - 1]
+            val curr = ordered[i]
+            if (curr.start != prev.end && curr.start != prev.end + 1) {
+                return R.string.error_destination_dates_not_contiguous
+            }
+        }
 
+        val tripStart = ordered.minOf { it.start }
+        val tripEnd = ordered.maxOf { it.end }
+        if (otherTrips.any { tripStart <= it.end && tripEnd >= it.start }) {
+            return R.string.error_destination_dates_overlap
+        }
+        return null
+    }
 }

@@ -3,6 +3,7 @@ package app.kupe.data.remote
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -69,8 +70,18 @@ interface TripsApi {
         @Query("language") language: String?,
     ): List<TripDestinationResponse>
 
-    @POST("api/trips/destinations/add-destination")
-    suspend fun addDestination(@Body body: AddDestinationRequest): TripDestinationResponse
+    @PUT("api/trips/{tripId}")
+    suspend fun editTrip(
+        @Path("tripId") tripId: String,
+        @Body body: TripEditRequest,
+        @Query("language") language: String?,
+    ): TripDetailResponse
+
+    @POST("api/trips/{tripId}/destinations")
+    suspend fun addDestination(
+        @Path("tripId") tripId: String,
+        @Body body: AddDestinationRequest,
+    ): TripDestinationResponse
 
     @GET("api/trips/occupied-dates")
     suspend fun occupiedDates(): List<OccupiedDatesResponse>

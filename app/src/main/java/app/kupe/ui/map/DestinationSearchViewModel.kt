@@ -136,6 +136,30 @@ class DestinationSearchViewModel(
         }
     }
 
+    fun refresh() {
+        tripDestinationsCache.clear()
+        refreshMarkerPlaces()
+
+        val selected = _state.value.selected ?: return
+        cardJob?.cancel()
+        cardJob = viewModelScope.launch {
+            val visits = trips.destinationVisits(selected.place.id).getOrNull()
+                ?.sortedWith(compareBy({ it.startDate }, { it.endDate }))
+                ?: return@launch
+
+            val current = visits.firstOrNull { it.destinationId == selected.currentDestinationId }
+                ?: defaultVisit(visits)
+
+            if (current == null) {
+                _state.update { it.copy(selected = null, tripDestinations = null, visitsByPlace = emptyMap()) }
+                return@launch
+            }
+
+            _state.update { it.copy(visitsByPlace = mapOf(placeKey(selected.place.id) to visits)) }
+            showVisit(selected.place.id, current)
+        }
+    }
+
     fun selectMarkerPlace(placeId: String) {
         _state.value.markerPlaces
             .firstOrNull { it.place.id.equals(placeId, ignoreCase = true) }
