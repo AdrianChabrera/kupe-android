@@ -94,13 +94,6 @@ data class TravelStyle(val code: String)
 enum class TripVisibility { Public, Private }
 
 @Serializable
-data class TripRequest(
-    val name: String,
-    val description: String? = null,
-    val visibility: TripVisibility? = null,
-)
-
-@Serializable
 data class TripResponse(
     val id: String,
     val name: String,
@@ -219,7 +212,7 @@ data class AddDestinationRequest(
 )
 
 @Serializable
-data class TripDestinationEditRequest(
+data class TripDestinationRequest(
     val destinationId: String? = null,
     val placeId: String,
     val startDate: String,
@@ -227,11 +220,11 @@ data class TripDestinationEditRequest(
 )
 
 @Serializable
-data class TripEditRequest(
+data class TripRequest(
     val name: String,
     val description: String? = null,
     val visibility: TripVisibility? = null,
-    val destinations: List<TripDestinationEditRequest>? = null,
+    val destinations: List<TripDestinationRequest>? = null,
 )
 
 @Serializable

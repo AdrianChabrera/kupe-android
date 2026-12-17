@@ -158,8 +158,10 @@ fun KupeApp(container: AppContainer) {
         composable(Routes.PROFILE) { ProfileScreen(onNavigate = navigateMain) }
         composable(Routes.CREATE_TRIP) {
             val vm: CreateTripViewModel = viewModel(factory = CreateTripViewModel.factory(container))
+            val searchVm: DestinationSearchViewModel = viewModel(factory = DestinationSearchViewModel.factory(container))
             CreateTripScreen(
                 viewModel = vm,
+                searchViewModel = searchVm,
                 onBack = { navController.popBackStack() },
                 onCreated = { tripId ->
                     navController.navigate(Routes.tripDetail(tripId)) {
@@ -167,6 +169,7 @@ fun KupeApp(container: AppContainer) {
                         launchSingleTop = true
                     }
                 },
+                onNavigate = navigateMain,
             )
         }
         composable(

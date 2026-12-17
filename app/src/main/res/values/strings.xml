@@ -29,7 +29,6 @@
     <!-- Trips -->
     <string name="action_create_trip">Create</string>
     <string name="create_trip_title">New trip</string>
-    <string name="create_trip_prompt">Give your trip a name to get started.</string>
     <string name="label_trip_name">Name</string>
     <string name="label_trip_description">Description (optional)</string>
     <string name="label_trip_visibility">Visibility</string>
@@ -69,7 +68,7 @@
     <string name="edit_trip_title">Edit trip</string>
     <string name="edit_destination_title">Edit destination</string>
     <string name="label_destinations">Destinations</string>
-    <string name="edit_trip_no_destinations">This trip has no destinations yet</string>
+    <string name="trip_form_no_destinations">This trip has no destinations yet</string>
     <string name="action_save">Save</string>
 
     <!-- Registration shell -->
@@ -113,7 +112,7 @@
     <string name="travel_style_next">Next travel style</string>
 
     <!-- Registration steps 4, 7: placeholders -->
-    <string name="interests_title">To know you better...</string>
+    <string name="interests_title">To know you better…</string>
     <string name="interests_subtitle">What are your main interests when travelling?</string>
     <string name="interests_limit">You can select up to %1$d interests.</string>
     <string name="interest_architecture">Architecture</string>

@@ -1,4 +1,4 @@
-package app.kupe.ui.trips.edit.components
+package app.kupe.ui.trips.form.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,7 +10,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -18,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -27,13 +27,15 @@ import app.kupe.ui.components.KupeButton
 import app.kupe.ui.theme.Coral
 import app.kupe.ui.trips.TripValidators
 import app.kupe.ui.trips.components.TripFormFields
-import app.kupe.ui.trips.edit.EditTripState
-import app.kupe.ui.trips.edit.EditTripViewModel
+import app.kupe.ui.trips.form.TripFormState
+import app.kupe.ui.trips.form.TripFormViewModel
 
 @Composable
-fun EditTripForm(
-    state: EditTripState,
-    viewModel: EditTripViewModel,
+fun TripForm(
+    state: TripFormState,
+    viewModel: TripFormViewModel,
+    submitText: String,
+    submitIcon: ImageVector,
     enabled: Boolean,
     bottomPadding: Dp,
 ) {
@@ -82,7 +84,7 @@ fun EditTripForm(
         }
 
         if (state.destinations.isEmpty()) {
-            Text(stringResource(R.string.edit_trip_no_destinations), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.trip_form_no_destinations), style = MaterialTheme.typography.bodyMedium)
         }
         state.destinations.forEach { destination ->
             DestinationEditCard(
@@ -99,11 +101,11 @@ fun EditTripForm(
         FormError(state.errorRes)
 
         KupeButton(
-            text = stringResource(R.string.action_save),
+            text = submitText,
             onClick = viewModel::save,
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             loading = state.isSaving,
-            trailingIcon = Icons.Default.Save,
+            trailingIcon = submitIcon,
         )
     }
 }

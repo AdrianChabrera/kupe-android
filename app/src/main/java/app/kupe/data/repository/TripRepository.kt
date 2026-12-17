@@ -5,9 +5,8 @@ import app.kupe.data.remote.AddDestinationRequest
 import app.kupe.data.remote.DestinationVisitResponse
 import app.kupe.data.remote.OccupiedDatesResponse
 import app.kupe.data.remote.TripDetailResponse
-import app.kupe.data.remote.TripDestinationEditRequest
+import app.kupe.data.remote.TripDestinationRequest
 import app.kupe.data.remote.TripDestinationResponse
-import app.kupe.data.remote.TripEditRequest
 import app.kupe.data.remote.TripRequest
 import app.kupe.data.remote.TripResponse
 import app.kupe.data.remote.TripSummaryResponse
@@ -26,12 +25,14 @@ class TripsRepository(private val api: TripsApi) {
         name: String,
         description: String,
         visibility: TripVisibility,
-    ): Result<TripResponse> = safeCall {
+        destinations: List<TripDestinationRequest>?,
+    ): Result<TripDetailResponse> = safeCall {
         api.createTrip(
             TripRequest(
                 name = name.trim(),
                 description = description.trim().ifEmpty { null },
                 visibility = visibility,
+                destinations = destinations,
             ),
         )
     }
@@ -41,12 +42,12 @@ class TripsRepository(private val api: TripsApi) {
         name: String,
         description: String,
         visibility: TripVisibility,
-        destinations: List<TripDestinationEditRequest>?,
+        destinations: List<TripDestinationRequest>?,
         language: String?,
     ): Result<TripDetailResponse> = safeCall {
         api.editTrip(
             tripId,
-            TripEditRequest(
+            TripRequest(
                 name = name.trim(),
                 description = description.trim().ifEmpty { null },
                 visibility = visibility,

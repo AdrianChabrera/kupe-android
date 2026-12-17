@@ -1,4 +1,4 @@
-package app.kupe.ui.trips.edit.components
+package app.kupe.ui.trips.form.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,7 +32,7 @@ import app.kupe.data.remote.Flags
 import app.kupe.ui.components.FlagImage
 import app.kupe.ui.theme.Blush
 import app.kupe.ui.theme.ErrorRed
-import app.kupe.ui.trips.edit.DraftDestination
+import app.kupe.ui.trips.form.DraftDestination
 import app.kupe.utils.formatDestinationDate
 import app.kupe.utils.toIsoDate
 

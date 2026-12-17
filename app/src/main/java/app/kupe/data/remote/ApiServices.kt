@@ -56,7 +56,7 @@ interface TripsApi {
     ): TripDetailResponse
 
     @POST("api/trips")
-    suspend fun createTrip(@Body body: TripRequest): TripResponse
+    suspend fun createTrip(@Body body: TripRequest): TripDetailResponse
 
     @GET("api/trips/destinations/visited")
     suspend fun visitedDestinations(@Query("language") language: String?): List<VisitedDestinationResponse>
@@ -73,7 +73,7 @@ interface TripsApi {
     @PUT("api/trips/{tripId}")
     suspend fun editTrip(
         @Path("tripId") tripId: String,
-        @Body body: TripEditRequest,
+        @Body body: TripRequest,
         @Query("language") language: String?,
     ): TripDetailResponse
 
