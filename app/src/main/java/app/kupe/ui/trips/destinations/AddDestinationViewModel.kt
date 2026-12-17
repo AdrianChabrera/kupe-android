@@ -13,10 +13,12 @@ import app.kupe.data.repository.TripsRepository
 import app.kupe.di.AppContainer
 import app.kupe.ui.common.toMessageRes
 import app.kupe.ui.trips.TripValidators
+import app.kupe.ui.trips.suggestStartDay
 import app.kupe.utils.DAY_MS
 import app.kupe.utils.DayRange
 import app.kupe.utils.parseIsoEpochDay
 import app.kupe.utils.toIsoDate
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -30,11 +32,12 @@ internal fun maxEndDay(startDay: Long, own: DayRange?, others: List<DayRange>): 
 }
 
 data class AddDestinationState(
+    val tripId: String? = null,
     val place: Place? = null,
-    val startDate: Long? = null,                    // millis UTC
+    val startDate: Long? = null,
     val endDate: Long? = null,
-    val ownRange: DayRange? = null,                 // rango de ESTE viaje (null si aún no tiene destinos)
-    val otherRanges: List<DayRange> = emptyList(),  // rangos de los demás viajes
+    val ownRange: DayRange? = null,
+    val otherRanges: List<DayRange> = emptyList(),
     val isLoadingTrip: Boolean = true,
     val isSaving: Boolean = false,
     val showErrors: Boolean = false,
@@ -55,21 +58,27 @@ data class AddDestinationState(
         }
 }
 
-class AddDestinationViewModel(
-    private val tripId: String,
-    private val trips: TripsRepository,
-) : ViewModel() {
+class AddDestinationViewModel(private val trips: TripsRepository) : ViewModel() {
 
     private val _state = MutableStateFlow(AddDestinationState())
     val state: StateFlow<AddDestinationState> = _state.asStateFlow()
 
-    init { loadOccupied(silent = false) }
+    private var loadJob: Job? = null
 
-    fun reload() = loadOccupied(silent = false)
+    fun open(tripId: String) {
+        loadJob?.cancel()
+        _state.value = AddDestinationState(tripId = tripId)
+        loadOccupied(tripId, silent = false)
+    }
 
-    private fun loadOccupied(silent: Boolean) {
-        if (!silent) _state.update { it.copy(isLoadingTrip = true, errorRes = null) }
-        viewModelScope.launch {
+    fun close() {
+        if (_state.value.isSaving) return
+        loadJob?.cancel()
+        _state.value = AddDestinationState()
+    }
+
+    private fun loadOccupied(tripId: String, silent: Boolean) {
+        loadJob = viewModelScope.launch {
             trips.occupiedDates()
                 .onSuccess { list ->
                     val ranges = list.mapNotNull { r ->
@@ -85,7 +94,7 @@ class AddDestinationViewModel(
                         val base = it.copy(isLoadingTrip = false, ownRange = own, otherRanges = otherRanges)
                         if (base.startDate != null) base
                         else {
-                            val suggested = suggestDay(own, otherRanges)?.times(DAY_MS)
+                            val suggested = suggestStartDay(own?.end, otherRanges)?.times(DAY_MS)
                             base.copy(startDate = suggested, endDate = suggested)
                         }
                     }
@@ -96,11 +105,6 @@ class AddDestinationViewModel(
                     }
                 }
         }
-    }
-
-    private fun suggestDay(own: DayRange?, others: List<DayRange>): Long? {
-        if (own == null) return null
-        return listOf(own.end + 1, own.start - 1).firstOrNull { day -> others.none { day in it } }
     }
 
     fun onPlaceSelected(place: Place) = _state.update { it.copy(place = place, errorRes = null) }
@@ -117,6 +121,7 @@ class AddDestinationViewModel(
 
     fun add() {
         val s = _state.value
+        val tripId = s.tripId ?: return
         if (s.isSaving || s.added || s.isLoadingTrip) return
         _state.update { it.copy(showErrors = true) }
         val place = s.place ?: return
@@ -131,15 +136,15 @@ class AddDestinationViewModel(
                 .onFailure { e ->
                     _state.update { it.copy(isSaving = false, errorRes = e.toMessageRes()) }
                     if ((e as? ApiException)?.hasCode(ErrorCodes.DESTINATION_DATES_OVERLAP) == true) {
-                        loadOccupied(silent = true)
+                        loadOccupied(tripId, silent = true)
                     }
                 }
         }
     }
 
     companion object {
-        fun factory(container: AppContainer, tripId: String): ViewModelProvider.Factory = viewModelFactory {
-            initializer { AddDestinationViewModel(tripId, container.tripsRepository) }
+        fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
+            initializer { AddDestinationViewModel(container.tripsRepository) }
         }
     }
 }

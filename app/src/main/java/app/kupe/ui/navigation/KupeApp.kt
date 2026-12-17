@@ -24,7 +24,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import app.kupe.di.AppContainer
 import app.kupe.ui.profile.ProfileScreen
-import app.kupe.ui.trips.destinations.AddDestinationScreen
 import app.kupe.ui.trips.list.TripsScreen
 import app.kupe.ui.trips.list.TripsViewModel
 import app.kupe.ui.auth.login.LoginViewModel
@@ -63,7 +62,6 @@ object Routes {
     const val CREATE_TRIP = "trips/create"
     const val TRIP_ID_ARG = "tripId"
     const val TRIP_DETAIL = "trips/{$TRIP_ID_ARG}"
-    const val ADD_DESTINATION = "trips/{$TRIP_ID_ARG}/add-destination"
     const val EDIT_TRIP = "trips/{$TRIP_ID_ARG}/edit"
     const val REGISTER = "register"
     const val REG_CREDENTIALS = "register/credentials"
@@ -75,7 +73,6 @@ object Routes {
     const val REG_PHOTO = "register/photo"
 
     fun tripDetail(tripId: String) = "trips/$tripId"
-    fun addDestination(tripId: String) = "trips/$tripId/add-destination"
     fun editTrip(tripId: String) = "trips/$tripId/edit"
 }
 
@@ -147,12 +144,15 @@ fun KupeApp(container: AppContainer) {
         }
         composable(Routes.TRIPS) {
             val vm: TripsViewModel = viewModel(factory = TripsViewModel.factory(container))
+            val addDestinationVm: AddDestinationViewModel = viewModel(factory = AddDestinationViewModel.factory(container))
+            val searchVm: DestinationSearchViewModel = viewModel(factory = DestinationSearchViewModel.factory(container))
             TripsScreen(
                 viewModel = vm,
+                addDestinationViewModel = addDestinationVm,
+                searchViewModel = searchVm,
                 onNavigate = navigateMain,
                 onCreateTrip = { navController.navigate(Routes.CREATE_TRIP) },
                 onTripClick = { tripId -> navController.navigate(Routes.tripDetail(tripId)) },
-                onAddDestinations = { tripId -> navController.navigate(Routes.addDestination(tripId)) },
             )
         }
         composable(Routes.PROFILE) { ProfileScreen(onNavigate = navigateMain) }
@@ -178,11 +178,14 @@ fun KupeApp(container: AppContainer) {
         ) { entry ->
             val tripId = entry.arguments?.getString(Routes.TRIP_ID_ARG).orEmpty()
             val vm: TripDetailViewModel = viewModel(factory = TripDetailViewModel.factory(container, tripId))
+            val addDestinationVm: AddDestinationViewModel = viewModel(factory = AddDestinationViewModel.factory(container))
+            val searchVm: DestinationSearchViewModel = viewModel(factory = DestinationSearchViewModel.factory(container))
             TripDetailScreen(
                 viewModel = vm,
+                addDestinationViewModel = addDestinationVm,
+                searchViewModel = searchVm,
                 onBack = { navController.popBackStack() },
                 onEdit = { navController.navigate(Routes.editTrip(tripId)) },
-                onAddDestinations = { navController.navigate(Routes.addDestination(it)) },
                 onNavigate = navigateMain,
             )
         }
@@ -199,20 +202,6 @@ fun KupeApp(container: AppContainer) {
                 onBack = { navController.popBackStack() },
                 onSaved = { navController.popBackStack() },
                 onNavigate = navigateMain,
-            )
-        }
-        composable(
-            route = Routes.ADD_DESTINATION,
-            arguments = listOf(navArgument(Routes.TRIP_ID_ARG) { type = NavType.StringType }),
-        ) { entry ->
-            val tripId = entry.arguments?.getString(Routes.TRIP_ID_ARG).orEmpty()
-            val vm: AddDestinationViewModel = viewModel(factory = AddDestinationViewModel.factory(container, tripId))
-            val searchVm: DestinationSearchViewModel = viewModel(factory = DestinationSearchViewModel.factory(container))
-            AddDestinationScreen(
-                viewModel = vm,
-                searchViewModel = searchVm,
-                onBack = { navController.popBackStack() },
-                onAdded = { navController.popBackStack() },
             )
         }
         navigation(startDestination = Routes.REG_CREDENTIALS, route = Routes.REGISTER) {

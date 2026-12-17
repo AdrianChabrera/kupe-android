@@ -32,6 +32,9 @@ import app.kupe.R
 import app.kupe.data.remote.TripDestinationResponse
 import app.kupe.data.remote.TripDetailResponse
 import app.kupe.ui.components.KupeButton
+import app.kupe.ui.map.DestinationSearchViewModel
+import app.kupe.ui.trips.destinations.AddDestinationSheet
+import app.kupe.ui.trips.destinations.AddDestinationViewModel
 import app.kupe.ui.navigation.MainDestination
 import app.kupe.ui.navigation.MainNavigationBarClearance
 import app.kupe.ui.navigation.MainScaffold
@@ -48,9 +51,10 @@ private val ScreenPadding = 24.dp
 @Composable
 fun TripDetailScreen(
     viewModel: TripDetailViewModel,
+    addDestinationViewModel: AddDestinationViewModel,
+    searchViewModel: DestinationSearchViewModel,
     onBack: () -> Unit,
     onEdit: () -> Unit,
-    onAddDestinations: (tripId: String) -> Unit,
     onNavigate: (MainDestination) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -83,20 +87,26 @@ fun TripDetailScreen(
 
                     state.destinations.isEmpty() -> TripWithoutDestinations(
                         trip = trip,
-                        onAddDestinations = { onAddDestinations(trip.id) },
+                        onAddDestinations = { addDestinationViewModel.open(trip.id) },
                         bottomPadding = bottomPadding,
                     )
 
                     else -> TripWithDestinations(
                         trip = trip,
                         destinations = state.destinations,
-                        onAddDestinations = { onAddDestinations(trip.id) },
+                        onAddDestinations = { addDestinationViewModel.open(trip.id) },
                         bottomPadding = bottomPadding,
                     )
                 }
             }
         }
     }
+
+    AddDestinationSheet(
+        viewModel = addDestinationViewModel,
+        searchViewModel = searchViewModel,
+        onAdded = viewModel::refresh,
+    )
 }
 
 @Composable

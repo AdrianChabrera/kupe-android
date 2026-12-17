@@ -44,6 +44,9 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kupe.R
 import app.kupe.ui.components.KupeButton
+import app.kupe.ui.map.DestinationSearchViewModel
+import app.kupe.ui.trips.destinations.AddDestinationSheet
+import app.kupe.ui.trips.destinations.AddDestinationViewModel
 import app.kupe.ui.navigation.MainDestination
 import app.kupe.ui.navigation.MainNavigationBarClearance
 import app.kupe.ui.navigation.MainScaffold
@@ -54,10 +57,11 @@ import app.kupe.ui.trips.list.components.TripCard
 @Composable
 fun TripsScreen(
     viewModel: TripsViewModel,
+    addDestinationViewModel: AddDestinationViewModel,
+    searchViewModel: DestinationSearchViewModel,
     onNavigate: (MainDestination) -> Unit,
     onCreateTrip: () -> Unit,
     onTripClick: (tripId: String) -> Unit,
-    onAddDestinations: (tripId: String) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
@@ -105,7 +109,7 @@ fun TripsScreen(
                                 TripCard(
                                     trip = trip,
                                     onClick = { onTripClick(trip.id) },
-                                    onAddDestinations = { onAddDestinations(trip.id) },
+                                    onAddDestinations = { addDestinationViewModel.open(trip.id) },
                                 )
                             }
                         }
@@ -114,6 +118,12 @@ fun TripsScreen(
             }
         }
     }
+
+    AddDestinationSheet(
+        viewModel = addDestinationViewModel,
+        searchViewModel = searchViewModel,
+        onAdded = { viewModel.refresh() },
+    )
 }
 
 @Composable

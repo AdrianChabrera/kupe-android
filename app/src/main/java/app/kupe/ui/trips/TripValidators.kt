@@ -63,3 +63,8 @@ object TripValidators {
         return null
     }
 }
+
+fun suggestStartDay(lastEndDay: Long?, otherTrips: List<DayRange>): Long? {
+    if (lastEndDay == null) return null
+    return listOf(lastEndDay + 1, lastEndDay).firstOrNull { day -> otherTrips.none { day in it } }
+}

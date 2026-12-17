@@ -10,6 +10,7 @@ import app.kupe.data.remote.TripVisibility
 import app.kupe.data.repository.TripsRepository
 import app.kupe.ui.common.toMessageRes
 import app.kupe.ui.trips.TripValidators
+import app.kupe.ui.trips.suggestStartDay
 import app.kupe.utils.DAY_MS
 import app.kupe.utils.DayRange
 import app.kupe.utils.parseIsoEpochDay
@@ -63,7 +64,8 @@ abstract class TripFormViewModel(
     }
 
     fun openAddSheet() = mutableState.update { s ->
-        val suggested = suggestStartDay(s)?.times(DAY_MS)
+        val lastEnd = s.destinations.maxOfOrNull { it.endDate / DAY_MS }
+        val suggested = suggestStartDay(lastEnd, s.otherRanges)?.times(DAY_MS)
         s.copy(sheet = DestinationSheetState(startDate = suggested, endDate = suggested))
     }
 
@@ -121,11 +123,6 @@ abstract class TripFormViewModel(
             }
             current.copy(destinations = updated.sortedWith(DRAFT_ORDER), sheet = null, errorRes = null)
         }
-    }
-
-    private fun suggestStartDay(s: TripFormState): Long? {
-        val lastEnd = s.destinations.maxOfOrNull { it.endDate / DAY_MS } ?: return null
-        return listOf(lastEnd + 1, lastEnd).firstOrNull { day -> s.otherRanges.none { day in it } }
     }
 
     fun save() {
