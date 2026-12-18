@@ -50,7 +50,12 @@ data class TripFormState(
     val showErrors: Boolean = false,
     val savedTripId: String? = null,
     @StringRes val errorRes: Int? = null,
+    val showDeleteConfirm: Boolean = false,
+    val isDeleting: Boolean = false,
+    val isDeleted: Boolean = false,
 ) {
+    val isBusy: Boolean get() = isSaving || isDeleting
+
     @get:StringRes
     val destinationsErrorRes: Int?
         get() = TripValidators.destinationRanges(destinations.map { it.range }, otherRanges)

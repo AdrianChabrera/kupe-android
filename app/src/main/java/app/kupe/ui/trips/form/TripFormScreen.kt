@@ -46,6 +46,7 @@ fun TripFormScreen(
     onBack: () -> Unit,
     onSaved: (tripId: String) -> Unit,
     onNavigate: (MainDestination) -> Unit,
+    topBarTrailingContent: (@Composable () -> Unit)? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val search by searchViewModel.state.collectAsStateWithLifecycle()
@@ -54,9 +55,9 @@ fun TripFormScreen(
     LaunchedEffect(locale) { searchViewModel.onLocaleChange(locale) }
     LaunchedEffect(state.savedTripId) { state.savedTripId?.let(onSaved) }
     LaunchedEffect(state.sheet != null) { searchViewModel.onQueryChange("") }
-    BackHandler(enabled = state.isSaving) { }
+    BackHandler(enabled = state.isBusy) { }
 
-    val enabled = !state.isSaving
+    val enabled = !state.isBusy
     val bottomPadding = MainNavigationBarClearance + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     MainScaffold(current = MainDestination.Trips, onNavigate = onNavigate) {
@@ -73,6 +74,7 @@ fun TripFormScreen(
                 backEnabled = enabled,
                 centerTitle = false,
                 modifier = Modifier.padding(start = 12.dp, end = 12.dp),
+                trailingContent = topBarTrailingContent,
             )
 
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {

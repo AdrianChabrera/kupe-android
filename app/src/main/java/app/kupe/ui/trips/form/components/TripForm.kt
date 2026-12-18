@@ -104,6 +104,7 @@ fun TripForm(
             text = submitText,
             onClick = viewModel::save,
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            enabled = !state.isDeleting,
             loading = state.isSaving,
             trailingIcon = submitIcon,
         )

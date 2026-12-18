@@ -70,6 +70,10 @@
     <string name="label_destinations">Destinations</string>
     <string name="trip_form_no_destinations">This trip has no destinations yet</string>
     <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_delete_trip">Delete trip</string>
+    <string name="delete_trip_title">Delete trip?</string>
+    <string name="delete_trip_message">This trip and all of its destinations will be deleted. This action cannot be undone.</string>
 
     <!-- Registration shell -->
     <string name="register_title">Create account</string>

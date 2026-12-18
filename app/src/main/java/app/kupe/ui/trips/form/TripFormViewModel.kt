@@ -127,7 +127,7 @@ abstract class TripFormViewModel(
 
     fun save() {
         val s = mutableState.value
-        if (s.isSaving || s.savedTripId != null || s.isLoading || s.loadErrorRes != null) return
+        if (s.isSaving || s.isDeleting || s.isDeleted || s.savedTripId != null || s.isLoading || s.loadErrorRes != null) return
         mutableState.update { it.copy(showErrors = true) }
         if (TripValidators.tripName(s.name) != null) return
         if (TripValidators.tripDescription(s.description) != null) return

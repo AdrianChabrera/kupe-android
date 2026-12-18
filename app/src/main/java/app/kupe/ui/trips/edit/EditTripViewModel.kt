@@ -69,6 +69,34 @@ class EditTripViewModel(
             .map { tripId }
     }
 
+    fun onDeleteClick() {
+        val s = mutableState.value
+        if (s.isLoading || s.loadErrorRes != null || s.isBusy || s.isDeleted) return
+        mutableState.update { it.copy(showDeleteConfirm = true, errorRes = null) }
+    }
+
+    fun onDeleteDismiss() {
+        if (mutableState.value.isDeleting) return
+        mutableState.update { it.copy(showDeleteConfirm = false) }
+    }
+
+    fun confirmDelete() {
+        val s = mutableState.value
+        if (s.isBusy || s.isDeleted) return
+        mutableState.update { it.copy(isDeleting = true, errorRes = null) }
+        viewModelScope.launch {
+            trips.deleteTrip(tripId)
+                .onSuccess {
+                    mutableState.update { it.copy(isDeleting = false, showDeleteConfirm = false, isDeleted = true) }
+                }
+                .onFailure { e ->
+                    mutableState.update {
+                        it.copy(isDeleting = false, showDeleteConfirm = false, errorRes = e.toMessageRes())
+                    }
+                }
+        }
+    }
+
     private fun TripDestinationResponse.toDraft() = DraftDestination(
         key = id,
         destinationId = id,

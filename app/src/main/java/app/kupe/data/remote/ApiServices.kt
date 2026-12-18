@@ -1,6 +1,7 @@
 package app.kupe.data.remote
 
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
@@ -76,6 +77,9 @@ interface TripsApi {
         @Body body: TripRequest,
         @Query("language") language: String?,
     ): TripDetailResponse
+
+    @DELETE("api/trips/{tripId}")
+    suspend fun deleteTrip(@Path("tripId") tripId: String)
 
     @POST("api/trips/{tripId}/destinations")
     suspend fun addDestination(

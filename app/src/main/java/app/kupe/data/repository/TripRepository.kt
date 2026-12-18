@@ -1,5 +1,6 @@
 package app.kupe.data.repository
 
+import app.kupe.core.network.ApiException
 import app.kupe.core.network.safeCall
 import app.kupe.data.remote.AddDestinationRequest
 import app.kupe.data.remote.DestinationVisitResponse
@@ -13,8 +14,15 @@ import app.kupe.data.remote.TripSummaryResponse
 import app.kupe.data.remote.TripVisibility
 import app.kupe.data.remote.TripsApi
 import app.kupe.data.remote.VisitedDestinationResponse
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 
 class TripsRepository(private val api: TripsApi) {
+
+    private val _tripDeleted = MutableSharedFlow<String>(extraBufferCapacity = 8)
+
+    val tripDeleted: SharedFlow<String> = _tripDeleted.asSharedFlow()
 
     suspend fun listTrips(): Result<List<TripSummaryResponse>> = safeCall { api.listTrips() }
 
@@ -55,6 +63,15 @@ class TripsRepository(private val api: TripsApi) {
             ),
             language,
         )
+    }
+
+    suspend fun deleteTrip(tripId: String): Result<Unit> {
+        val result = safeCall { api.deleteTrip(tripId) }
+        val gone = result.isSuccess ||
+            (result.exceptionOrNull() as? ApiException)?.kind == ApiException.Kind.NOT_FOUND
+        if (!gone) return result
+        _tripDeleted.emit(tripId)
+        return Result.success(Unit)
     }
 
     suspend fun tripDestinations(tripId: String, language: String?): Result<List<TripDestinationResponse>> =

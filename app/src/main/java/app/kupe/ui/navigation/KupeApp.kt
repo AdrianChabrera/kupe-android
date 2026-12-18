@@ -201,6 +201,11 @@ fun KupeApp(container: AppContainer) {
                 searchViewModel = searchVm,
                 onBack = { navController.popBackStack() },
                 onSaved = { navController.popBackStack() },
+                onDeleted = {
+                    if (!navController.popBackStack(Routes.TRIP_DETAIL, inclusive = true)) {
+                        navController.popBackStack()
+                    }
+                },
                 onNavigate = navigateMain,
             )
         }

@@ -31,6 +31,14 @@ class TripsViewModel(private val trips: TripsRepository) : ViewModel() {
 
     private var loadJob: Job? = null
 
+    init {
+        viewModelScope.launch {
+            trips.tripDeleted.collect { id ->
+                _state.update { s -> s.copy(trips = s.trips?.filterNot { it.id.equals(id, ignoreCase = true) }) }
+            }
+        }
+    }
+
     fun refresh(fromPull: Boolean = false) {
         if (loadJob?.isActive == true) return
         val hasData = _state.value.trips != null

@@ -71,6 +71,10 @@
         <string name="label_destinations">Destinos</string>
         <string name="trip_form_no_destinations">Este viaje todavía no tiene destinos</string>
         <string name="action_save">Guardar</string>
+        <string name="action_delete">Eliminar</string>
+        <string name="action_delete_trip">Eliminar viaje</string>
+        <string name="delete_trip_title">¿Eliminar viaje?</string>
+        <string name="delete_trip_message">Se eliminará este viaje junto con todos sus destinos. Esta acción no se puede deshacer.</string>
 
         <!-- Registration shell -->
         <string name="register_title">Crear cuenta</string>

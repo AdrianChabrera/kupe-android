@@ -41,6 +41,7 @@ fun KupeTopBar(
     modifier: Modifier = Modifier,
     backEnabled: Boolean = true,
     centerTitle: Boolean = true,
+    trailingContent: (@Composable () -> Unit)? = null,
 ) {
     Box(modifier = modifier.fillMaxWidth().heightIn(min = 56.dp)) {
         KupeBackButton(
@@ -59,5 +60,8 @@ fun KupeTopBar(
                 .align(if (centerTitle) Alignment.Center else Alignment.CenterStart)
                 .padding(horizontal = 52.dp),
         )
+        if (trailingContent != null) {
+            Box(modifier = Modifier.align(Alignment.CenterEnd)) { trailingContent() }
+        }
     }
 }
