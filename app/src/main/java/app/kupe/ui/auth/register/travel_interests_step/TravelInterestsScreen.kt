@@ -48,7 +48,7 @@ fun TravelInterestsScreen(
     val limitReached = state.travelInterestCodes.size >= MAX_TRAVEL_INTERESTS
 
     RegistrationScaffold(
-        step = 4,
+        step = 5,
         footer = {
             if (limitReached) HintText(stringResource(R.string.interests_limit, MAX_TRAVEL_INTERESTS))
             NavigationFooter(
@@ -57,7 +57,7 @@ fun TravelInterestsScreen(
             )
         },
     ) {
-        StepHeading(stringResource(R.string.interests_title), stringResource(R.string.interests_subtitle))
+        StepHeading(stringResource(R.string.interests_title), stringResource(R.string.interests_subtitle), optional = true)
         Spacer(Modifier.height(24.dp))
         when {
             interestsState.loading -> CircularProgressIndicator(color = Coral, modifier = Modifier.padding(16.dp))

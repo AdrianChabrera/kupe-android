@@ -29,6 +29,7 @@ class AuthRepository(
     suspend fun completeRegistration(
         registrationToken: String,
         username: String,
+        bio: String,
         countryId: String?,
         languageIds: List<String>,
         travelStyleCode: String?,
@@ -38,6 +39,7 @@ class AuthRepository(
             CompleteRegistrationRequest(
                 registrationToken,
                 username,
+                bio.ifBlank { null },
                 countryId,
                 languageIds.ifEmpty { null },
                 travelStyleCode,

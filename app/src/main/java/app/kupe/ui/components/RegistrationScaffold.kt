@@ -40,7 +40,7 @@ import app.kupe.R
 import app.kupe.ui.theme.Coral
 import app.kupe.ui.theme.ErrorRed
 
-const val REGISTRATION_STEPS = 7
+const val REGISTRATION_STEPS = 8
 
 @Composable
 fun RegistrationScaffold(
@@ -82,14 +82,34 @@ fun RegistrationScaffold(
 }
 
 @Composable
-fun StepHeading(title: String, subtitle: String? = null, modifier: Modifier = Modifier) {
+fun StepHeading(
+    title: String,
+    subtitle: String? = null,
+    modifier: Modifier = Modifier,
+    optional: Boolean = false,
+) {
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         if (subtitle != null) {
             Spacer(Modifier.height(8.dp))
             Text(subtitle, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
         }
+        if (optional) {
+            Spacer(Modifier.height(6.dp))
+            OptionalTag()
+        }
     }
+}
+
+@Composable
+fun OptionalTag(modifier: Modifier = Modifier) {
+    Text(
+        text = stringResource(R.string.step_optional),
+        style = MaterialTheme.typography.labelMedium,
+        color = Coral,
+        textAlign = TextAlign.Center,
+        modifier = modifier,
+    )
 }
 
 @Composable

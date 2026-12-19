@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 const val MAX_LANGUAGES = 20
+const val MAX_BIO_LENGTH = 256
 const val MAX_TRAVEL_INTERESTS = 8
 private const val GOOGLE_PROVIDER = "google"
 
@@ -33,6 +34,7 @@ data class RegistrationState(
     val email: String = "",
     val password: String = "",
     val username: String = "",
+    val bio: String = "",
     val country: Country? = null,
     val languages: List<Language> = emptyList(),
     val travelStyleCode: String? = null,
@@ -67,6 +69,7 @@ class RegistrationViewModel(private val auth: AuthRepository) : ViewModel() {
     fun onEmailChange(value: String) = _state.update { it.copy(email = value.take(254), errorRes = null) }
     fun onPasswordChange(value: String) = _state.update { it.copy(password = value.take(128), errorRes = null) }
     fun onUsernameChange(value: String) = _state.update { it.copy(username = value.take(32), errorRes = null) }
+    fun onBioChange(value: String) = _state.update { it.copy(bio = value.take(MAX_BIO_LENGTH), errorRes = null) }
 
     fun selectCountry(country: Country) = _state.update { it.copy(country = country) }
     fun selectTravelStyle(code: String) = _state.update { it.copy(travelStyleCode = code) }
@@ -165,7 +168,7 @@ class RegistrationViewModel(private val auth: AuthRepository) : ViewModel() {
         val username = current.username.trim()
         _state.update { it.copy(isLoading = true, errorRes = null) }
         viewModelScope.launch {
-            auth.completeRegistration(token, username, current.country?.id, current.languages.map { it.id }, current.travelStyleCode, current.travelInterestCodes.toList()).fold(
+            auth.completeRegistration(token, username, current.bio.trim(), current.country?.id, current.languages.map { it.id }, current.travelStyleCode, current.travelInterestCodes.toList()).fold(
                 onSuccess = {
                     registrationToken = null
                     _state.value = RegistrationState()

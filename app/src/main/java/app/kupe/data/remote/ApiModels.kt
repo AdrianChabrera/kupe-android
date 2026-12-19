@@ -25,6 +25,7 @@ data class LoginRequest(val email: String, val password: String) {
 data class CompleteRegistrationRequest(
     val registrationToken: String,
     val username: String,
+    val bio: String? = null,
     val countryId: String? = null,
     val languageIds: List<String>? = null,
     val travelStyleCode: String? = null,

@@ -38,7 +38,7 @@ fun TravelStyleScreen(
     BackHandler(onBack = onBack)
 
     RegistrationScaffold(
-        step = 3,
+        step = 4,
         footer = {
             NavigationFooter(
                 onBack = onBack,

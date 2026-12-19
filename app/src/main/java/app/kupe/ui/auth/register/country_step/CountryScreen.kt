@@ -37,7 +37,7 @@ fun CountryScreen(
     BackHandler(onBack = onBack)
 
     RegistrationScaffold(
-        step = 5,
+        step = 6,
         footer = {
             NavigationFooter(
                 onBack = onBack,
@@ -45,7 +45,7 @@ fun CountryScreen(
             )
         },
     ) {
-        StepHeading(stringResource(R.string.country_title), stringResource(R.string.country_subtitle))
+        StepHeading(stringResource(R.string.country_title), stringResource(R.string.country_subtitle), optional = true)
         Spacer(Modifier.height(24.dp))
         state.country?.let { country ->
             SelectedItemRow(

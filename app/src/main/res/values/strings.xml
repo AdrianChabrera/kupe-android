@@ -78,6 +78,7 @@
     <!-- Registration shell -->
     <string name="register_title">Create account</string>
     <string name="step_indicator">Step %1$d of %2$d</string>
+    <string name="step_optional">Optional</string>
     <string name="can_change_later">You can change this later.</string>
     <string name="action_go_back">Go back</string>
     <string name="action_skip">Skip</string>
@@ -99,8 +100,14 @@
     <string name="label_username">Username</string>
     <string name="username_hint">Other users will see you by this username</string>
 
-    <!-- Registration step 3: travel style -->
-    <string name="travel_style_title">Let\'s set up your travel style first</string>
+    <!-- Registration step 3: bio -->
+    <string name="bio_prompt">Tell us about yourself</string>
+    <string name="label_bio">Bio</string>
+    <string name="bio_hint">Write a short description that other users will see on your profile. You can leave it empty.</string>
+    <string name="bio_counter">%1$d/%2$d</string>
+
+    <!-- Registration step 4: travel style -->
+    <string name="travel_style_title">Your travel style</string>
     <string name="travel_style_subtitle">What kind of traveller do you consider yourself?</string>
     <string name="action_retry">Retry</string>
     <string name="style_adventurer_name">Adventurer</string>
@@ -115,7 +122,7 @@
     <string name="travel_style_previous">Previous travel style</string>
     <string name="travel_style_next">Next travel style</string>
 
-    <!-- Registration steps 4, 7: placeholders -->
+    <!-- Registration steps 5, 8: placeholders -->
     <string name="interests_title">To know you better…</string>
     <string name="interests_subtitle">What are your main interests when travelling?</string>
     <string name="interests_limit">You can select up to %1$d interests.</string>
@@ -145,11 +152,11 @@
     <string name="photo_future_update">Uploading profile photos will come in a future update</string>
 
 
-    <!-- Registration step 5: country -->
+    <!-- Registration step 6: country -->
     <string name="country_title">The start of it all</string>
     <string name="country_subtitle">Which is your country?</string>
 
-    <!-- Registration step 6: languages -->
+    <!-- Registration step 7: languages -->
     <string name="languages_title">Your words, your essence</string>
     <string name="languages_subtitle">Which languages do you feel fluent with?</string>
     <string name="languages_limit">You can select up to %1$d languages.</string>

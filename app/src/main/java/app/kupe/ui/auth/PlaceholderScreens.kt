@@ -51,7 +51,7 @@ fun ProfilePhotoScreen(
     }
 
     RegistrationScaffold(
-        step = 7,
+        step = 8,
         footer = {
             FormError(state.errorRes)
             NavigationFooter(

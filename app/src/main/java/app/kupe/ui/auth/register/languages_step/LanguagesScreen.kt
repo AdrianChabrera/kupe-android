@@ -57,7 +57,7 @@ fun LanguagesScreen(
     val available = search.results.filter { r -> state.languages.none { it.id == r.id } }
 
     RegistrationScaffold(
-        step = 6,
+        step = 7,
         footer = {
             NavigationFooter(
                 onBack = onBack,
@@ -65,7 +65,7 @@ fun LanguagesScreen(
             )
         },
     ) {
-        StepHeading(stringResource(R.string.languages_title), stringResource(R.string.languages_subtitle))
+        StepHeading(stringResource(R.string.languages_title), stringResource(R.string.languages_subtitle), optional = true)
         Spacer(Modifier.height(16.dp))
         if (state.languages.isNotEmpty()) {
             if (state.languages.size > 1) {

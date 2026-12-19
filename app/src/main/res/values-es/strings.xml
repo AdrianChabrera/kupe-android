@@ -79,6 +79,7 @@
         <!-- Registration shell -->
         <string name="register_title">Crear cuenta</string>
         <string name="step_indicator">Paso %1$d de %2$d</string>
+        <string name="step_optional">Opcional</string>
         <string name="can_change_later">Podrás cambiarlo más adelante.</string>
         <string name="action_go_back">Volver</string>
         <string name="action_skip">Omitir</string>
@@ -100,8 +101,14 @@
         <string name="label_username">Nombre de usuario</string>
         <string name="username_hint">Los demás usuarios te verán con este nombre de usuario</string>
 
-        <!-- Registration step 3: travel style -->
-        <string name="travel_style_title">Empecemos configurando tu estilo de viaje</string>
+        <!-- Registration step 3: bio -->
+        <string name="bio_prompt">Cuéntanos sobre ti</string>
+        <string name="label_bio">Biografía</string>
+        <string name="bio_hint">Escribe una breve descripción que otros usuarios verán en tu perfil.</string>
+        <string name="bio_counter">%1$d/%2$d</string>
+
+        <!-- Registration step 4: travel style -->
+        <string name="travel_style_title">Tu estilo de viaje</string>
         <string name="travel_style_subtitle">¿Qué tipo de viajero te consideras?</string>
         <string name="action_retry">Reintentar</string>
         <string name="style_adventurer_name">Aventurero</string>
@@ -116,7 +123,7 @@
         <string name="travel_style_previous">Estilo de viaje anterior</string>
         <string name="travel_style_next">Estilo de viaje siguiente</string>
 
-        <!-- Registration steps 3, 4, 7: placeholders -->
+        <!-- Registration steps 5, 8: placeholders -->
         <string name="interests_title">Para conocerte mejor…</string>
         <string name="interests_subtitle">¿Cuáles son tus principales intereses al viajar?</string>
         <string name="interests_limit">Puedes seleccionar hasta %1$d intereses.</string>
@@ -146,11 +153,11 @@
         <string name="photo_future_update">Subir fotos de perfil llegará en una actualización futura</string>
 
 
-            <!-- Registration step 5: country -->
+            <!-- Registration step 6: country -->
         <string name="country_title">El comienzo de todo</string>
         <string name="country_subtitle">¿Cuál es tu país?</string>
 
-        <!-- Registration step 6: languages -->
+        <!-- Registration step 7: languages -->
         <string name="languages_title">Tus palabras, tu esencia</string>
         <string name="languages_subtitle">¿Qué idiomas dominas?</string>
         <string name="languages_limit">Puedes seleccionar hasta %1$d idiomas.</string>

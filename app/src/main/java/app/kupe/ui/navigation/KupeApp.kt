@@ -33,6 +33,7 @@ import app.kupe.ui.auth.ProfilePhotoScreen
 import app.kupe.ui.auth.RegistrationViewModel
 import app.kupe.ui.auth.TravelInterestViewModel
 import app.kupe.ui.auth.login.LoginScreen
+import app.kupe.ui.auth.register.bio_step.BioScreen
 import app.kupe.ui.auth.register.country_step.CountryScreen
 import app.kupe.ui.auth.register.credentials_step.CredentialsScreen
 import app.kupe.ui.auth.register.languages_step.LanguagesScreen
@@ -66,6 +67,7 @@ object Routes {
     const val REGISTER = "register"
     const val REG_CREDENTIALS = "register/credentials"
     const val REG_USERNAME = "register/username"
+    const val REG_BIO = "register/bio"
     const val REG_TRAVEL_STYLE = "register/travel_style"
     const val REG_INTERESTS = "register/interests"
     const val REG_COUNTRY = "register/country"
@@ -225,6 +227,14 @@ fun KupeApp(container: AppContainer) {
                 UsernameScreen(
                     viewModel = vm,
                     onBack = { vm.discardPendingRegistration(); navController.popBackStack() },
+                    onNext = { navController.navigate(Routes.REG_BIO) },
+                )
+            }
+            composable(Routes.REG_BIO) { entry ->
+                val vm = entry.registrationViewModel(navController, container)
+                BioScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
                     onNext = { navController.navigate(Routes.REG_TRAVEL_STYLE) },
                 )
             }
