@@ -90,6 +90,7 @@
     <string name="credentials_prompt">Create your credentials</string>
     <string name="label_email">Email</string>
     <string name="label_password">Password</string>
+    <string name="label_confirm_password">Repeat password</string>
     <string name="show_password">Show password</string>
     <string name="hide_password">Hide password</string>
     <string name="or_divider">OR</string>
@@ -175,6 +176,7 @@
     <string name="error_password_required">Password is required.</string>
     <string name="error_password_short">Password must be at least 6 characters long.</string>
     <string name="error_password_long">Password must be at most 128 characters long.</string>
+    <string name="error_password_mismatch">Passwords do not match.</string>
     <string name="error_username_required">Username is required.</string>
     <string name="error_username_length">Username must be between 3 and 32 characters.</string>
     <string name="error_username_chars">Only letters, numbers, \'.\', \'_\' and \'-\' are allowed.</string>

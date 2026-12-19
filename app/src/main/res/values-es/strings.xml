@@ -91,6 +91,7 @@
         <string name="credentials_prompt">Crea tus credenciales</string>
         <string name="label_email">Correo electrónico</string>
         <string name="label_password">Contraseña</string>
+        <string name="label_confirm_password">Repetir contraseña</string>
         <string name="show_password">Mostrar contraseña</string>
         <string name="hide_password">Ocultar contraseña</string>
         <string name="or_divider">O</string>
@@ -176,6 +177,7 @@
         <string name="error_password_required">La contraseña es obligatoria.</string>
         <string name="error_password_short">La contraseña debe tener al menos 6 caracteres.</string>
         <string name="error_password_long">La contraseña debe tener como máximo 128 caracteres.</string>
+        <string name="error_password_mismatch">Las contraseñas no coinciden.</string>
         <string name="error_username_required">El nombre de usuario es obligatorio.</string>
         <string name="error_username_length">El nombre de usuario debe tener entre 3 y 32 caracteres.</string>
         <string name="error_username_chars">Solo se permiten letras, números, \'.\', \'_\' y \'-\'.</string>

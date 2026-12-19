@@ -33,6 +33,7 @@ private const val GOOGLE_PROVIDER = "google"
 data class RegistrationState(
     val email: String = "",
     val password: String = "",
+    val confirmPassword: String = "",
     val username: String = "",
     val bio: String = "",
     val country: Country? = null,
@@ -68,6 +69,7 @@ class RegistrationViewModel(private val auth: AuthRepository) : ViewModel() {
 
     fun onEmailChange(value: String) = _state.update { it.copy(email = value.take(254), errorRes = null) }
     fun onPasswordChange(value: String) = _state.update { it.copy(password = value.take(128), errorRes = null) }
+    fun onConfirmPasswordChange(value: String) = _state.update { it.copy(confirmPassword = value.take(128), errorRes = null) }
     fun onUsernameChange(value: String) = _state.update { it.copy(username = value.take(32), errorRes = null) }
     fun onBioChange(value: String) = _state.update { it.copy(bio = value.take(MAX_BIO_LENGTH), errorRes = null) }
 
@@ -97,14 +99,17 @@ class RegistrationViewModel(private val auth: AuthRepository) : ViewModel() {
         val current = _state.value
         if (current.isLoading) return
         _state.update { it.copy(showCredentialErrors = true) }
-        if (AuthValidators.email(current.email) != null || AuthValidators.password(current.password) != null) return
+        if (AuthValidators.email(current.email) != null ||
+            AuthValidators.password(current.password) != null ||
+            AuthValidators.confirmPassword(current.password, current.confirmPassword) != null
+        ) return
 
         _state.update { it.copy(isLoading = true, errorRes = null) }
         viewModelScope.launch {
             auth.startRegistration(current.email, current.password).fold(
                 onSuccess = { response ->
                     registrationToken = response.registrationToken
-                    _state.update { it.copy(isLoading = false, email = response.email, password = "", showCredentialErrors = false) }
+                    _state.update { it.copy(isLoading = false, email = response.email, password = "", confirmPassword = "", showCredentialErrors = false) }
                     _events.send(RegistrationEvent.CredentialsAccepted)
                 },
                 onFailure = { e -> _state.update { it.copy(isLoading = false, errorRes = e.toMessageRes()) } },
@@ -152,7 +157,7 @@ class RegistrationViewModel(private val auth: AuthRepository) : ViewModel() {
     fun discardPendingRegistration() {
         registrationToken = null
         _state.update {
-            it.copy(password = "", isExternal = false, email = if (it.isExternal) "" else it.email, errorRes = null)
+            it.copy(password = "", confirmPassword = "", isExternal = false, email = if (it.isExternal) "" else it.email, errorRes = null)
         }
     }
 

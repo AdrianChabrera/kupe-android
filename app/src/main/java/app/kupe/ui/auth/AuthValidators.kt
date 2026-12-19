@@ -23,6 +23,10 @@ object AuthValidators {
     }
 
     @StringRes
+    fun confirmPassword(password: String, confirmation: String): Int? =
+        if (confirmation != password) R.string.error_password_mismatch else null
+
+    @StringRes
     fun username(value: String): Int? = when {
         value.isEmpty() -> R.string.error_username_required
         value.length !in 3..32 -> R.string.error_username_length

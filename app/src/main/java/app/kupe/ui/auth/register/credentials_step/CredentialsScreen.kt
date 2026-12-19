@@ -81,6 +81,15 @@ fun CredentialsScreen(
 
     val emailError = if (state.showCredentialErrors) AuthValidators.email(state.email)?.let { stringResource(it) } else null
     val passwordError = if (state.showCredentialErrors) AuthValidators.password(state.password)?.let { stringResource(it) } else null
+    val confirmPasswordError = if (state.showCredentialErrors) AuthValidators.confirmPassword(state.password, state.confirmPassword)?.let { stringResource(it) } else null
+    val passwordVisibilityToggle: @Composable () -> Unit = {
+        IconButton(onClick = { passwordVisible = !passwordVisible }) {
+            Icon(
+                if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                contentDescription = stringResource(if (passwordVisible) R.string.hide_password else R.string.show_password),
+            )
+        }
+    }
 
     RegistrationScaffold(
         step = 1,
@@ -116,17 +125,21 @@ fun CredentialsScreen(
                 fieldModifier = Modifier.semantics { contentType = ContentType.NewPassword },
                 enabled = !state.isLoading,
                 error = passwordError,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Next, autoCorrectEnabled = false),
+                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                trailingIcon = passwordVisibilityToggle,
+            )
+            KupeTextField(
+                label = stringResource(R.string.label_confirm_password),
+                value = state.confirmPassword,
+                onValueChange = viewModel::onConfirmPasswordChange,
+                fieldModifier = Modifier.semantics { contentType = ContentType.NewPassword },
+                enabled = !state.isLoading,
+                error = confirmPasswordError,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done, autoCorrectEnabled = false),
                 keyboardActions = KeyboardActions(onDone = { viewModel.submitCredentials() }),
                 visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                trailingIcon = {
-                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                        Icon(
-                            if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                            contentDescription = stringResource(if (passwordVisible) R.string.hide_password else R.string.show_password),
-                        )
-                    }
-                },
+                trailingIcon = passwordVisibilityToggle,
             )
             FormError(state.errorRes)
             Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
