@@ -10,6 +10,10 @@ class UsersRepository(private val api: UsersApi) {
     private var cachedStyles: List<String>? = null
     private var cachedInterests: List<String>? = null
 
+    suspend fun profileInfo() = safeCall { api.profileInfo() }
+
+    suspend fun profileStats() = safeCall { api.profileStats() }
+
     suspend fun travelStyles(): Result<List<String>> = lock.withLock {
         cachedStyles?.let { Result.success(it) }
             ?: safeCall { api.travelStyles() }.onSuccess { cachedStyles = it }

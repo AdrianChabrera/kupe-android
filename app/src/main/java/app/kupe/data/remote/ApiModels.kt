@@ -235,6 +235,25 @@ data class OccupiedDatesResponse(
     val endDate: String,
 )
 
+@Serializable
+data class ProfileInfoResponse(
+    val username: String,
+    val bio: String? = null,
+    val memberSince: String,
+    val countryCode: String? = null,
+    val travelStyleCode: String? = null,
+    val languagesCodes: List<String> = emptyList(),
+    val travelInterestsCodes: List<String> = emptyList(),
+)
+
+@Serializable
+data class ProfileStatsResponse(
+    val numberOfTrips: Int,
+    val numberOfCountries: Int,
+    val totalTravelDays: Int,
+    val percentageOfWorldExplored: Double,
+)
+
 object ErrorCodes {
     const val COUNTRY_NOT_FOUND = "COUNTRY_NOT_FOUND"
     const val EMAIL_ALREADY_EXISTS = "EMAIL_ALREADY_EXISTS"

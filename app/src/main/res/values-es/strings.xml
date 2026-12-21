@@ -196,4 +196,37 @@
         <string name="error_network">No se puede conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.</string>
         <string name="error_server">Algo ha fallado por nuestra parte. Inténtalo de nuevo más tarde.</string>
         <string name="error_generic">Algo ha salido mal. Inténtalo de nuevo.</string>
+
+        <!-- Profile -->
+        <string name="action_edit_profile">Editar perfil</string>
+        <string name="profile_avatar">Avatar de %1$s</string>
+        <plurals name="profile_trips">
+            <item quantity="one">Viaje</item>
+            <item quantity="many">Viajes</item>
+            <item quantity="other">Viajes</item>
+        </plurals>
+        <plurals name="profile_countries">
+            <item quantity="one">País</item>
+            <item quantity="many">Países</item>
+            <item quantity="other">Países</item>
+        </plurals>
+        <plurals name="profile_travel_days">
+            <item quantity="one">Viajado</item>
+            <item quantity="many">Viajados</item>
+            <item quantity="other">Viajados</item>
+        </plurals>
+        <string name="profile_lives_in">Vive en</string>
+        <string name="profile_travel_style">Estilo de viaje</string>
+        <string name="profile_languages">Idiomas</string>
+        <string name="profile_travel_interests">Intereses de viaje</string>
+        <string name="profile_not_specified">Sin especificar</string>
+        <string name="profile_member_since">Miembro desde el %1$s</string>
+        <string name="profile_date_pattern">dd \'de\' MMMM \'de\' yyyy</string>
+        <string name="profile_world_explored">Del mundo\nexplorado</string>
+        <string name="profile_countrydex">Countrydex</string>
+        <!-- TODO: final subtitles are still to be decided. -->
+        <string name="style_adventurer_profile_subtitle">Subtítulo de aventurero en el perfil (pendiente)</string>
+        <string name="style_planner_profile_subtitle">Subtítulo de planificador en el perfil (pendiente)</string>
+        <string name="style_relaxer_profile_subtitle">Subtítulo de relajado en el perfil (pendiente)</string>
+        <string name="style_improviser_profile_subtitle">Subtítulo de improvisador en el perfil (pendiente)</string>
     </resources>

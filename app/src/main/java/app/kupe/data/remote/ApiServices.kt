@@ -44,6 +44,12 @@ interface UsersApi {
 
     @GET("api/users/travel-interests")
     suspend fun travelInterests(): List<String>
+
+    @GET("api/users/me/info")
+    suspend fun profileInfo(): ProfileInfoResponse
+
+    @GET("api/users/me/stats")
+    suspend fun profileStats(): ProfileStatsResponse
 }
 
 interface TripsApi {

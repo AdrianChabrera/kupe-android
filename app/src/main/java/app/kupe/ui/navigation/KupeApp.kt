@@ -24,6 +24,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import app.kupe.di.AppContainer
 import app.kupe.ui.profile.ProfileScreen
+import app.kupe.ui.profile.ProfileViewModel
 import app.kupe.ui.trips.list.TripsScreen
 import app.kupe.ui.trips.list.TripsViewModel
 import app.kupe.ui.auth.login.LoginViewModel
@@ -157,7 +158,10 @@ fun KupeApp(container: AppContainer) {
                 onTripClick = { tripId -> navController.navigate(Routes.tripDetail(tripId)) },
             )
         }
-        composable(Routes.PROFILE) { ProfileScreen(onNavigate = navigateMain) }
+        composable(Routes.PROFILE) {
+            val vm: ProfileViewModel = viewModel(factory = ProfileViewModel.factory(container))
+            ProfileScreen(viewModel = vm, onNavigate = navigateMain)
+        }
         composable(Routes.CREATE_TRIP) {
             val vm: CreateTripViewModel = viewModel(factory = CreateTripViewModel.factory(container))
             val searchVm: DestinationSearchViewModel = viewModel(factory = DestinationSearchViewModel.factory(container))

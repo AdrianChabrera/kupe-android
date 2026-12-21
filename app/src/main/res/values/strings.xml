@@ -195,4 +195,34 @@
     <string name="error_network">Can\'t reach the server. Check your connection and try again.</string>
     <string name="error_server">Something went wrong on our side. Please try again later.</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
+
+    <!-- Profile -->
+    <string name="action_edit_profile">Edit profile</string>
+    <string name="profile_avatar">%1$s avatar</string>
+    <plurals name="profile_trips">
+        <item quantity="one">Trip</item>
+        <item quantity="other">Trips</item>
+    </plurals>
+    <plurals name="profile_countries">
+        <item quantity="one">Country</item>
+        <item quantity="other">Countries</item>
+    </plurals>
+    <plurals name="profile_travel_days">
+        <item quantity="one">Abroad</item>
+        <item quantity="other">Abroad</item>
+    </plurals>
+    <string name="profile_lives_in">Lives in</string>
+    <string name="profile_travel_style">Travel style</string>
+    <string name="profile_languages">Languages</string>
+    <string name="profile_travel_interests">Travel interests</string>
+    <string name="profile_not_specified">Not specified</string>
+    <string name="profile_member_since">Member since %1$s</string>
+    <string name="profile_date_pattern">dd, MMMM, yyyy</string>
+    <string name="profile_world_explored">Of the world\nexplored</string>
+    <string name="profile_countrydex">Countrydex</string>
+    <!-- TODO: final subtitles are still to be decided. -->
+    <string name="style_adventurer_profile_subtitle">Adventurer profile subtitle (pending)</string>
+    <string name="style_planner_profile_subtitle">Planner profile subtitle (pending)</string>
+    <string name="style_relaxer_profile_subtitle">Relaxer profile subtitle (pending)</string>
+    <string name="style_improviser_profile_subtitle">Improviser profile subtitle (pending)</string>
 </resources>
