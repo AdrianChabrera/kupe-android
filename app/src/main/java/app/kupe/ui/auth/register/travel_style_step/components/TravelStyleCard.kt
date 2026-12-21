@@ -1,11 +1,11 @@
 package app.kupe.ui.auth.register.travel_style_step.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -23,8 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -32,11 +31,11 @@ import androidx.compose.ui.unit.dp
 import app.kupe.R
 import app.kupe.ui.auth.register.travel_style_step.TravelStyleUi
 import app.kupe.ui.theme.Blush
-import app.kupe.ui.theme.Coral
+import coil3.compose.AsyncImage
 
 @Composable
 fun TravelStyleCard(
-    style: app.kupe.ui.auth.register.travel_style_step.TravelStyleUi,
+    style: TravelStyleUi,
     showArrows: Boolean,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
@@ -70,7 +69,7 @@ fun TravelStyleCard(
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowLeft,
                             contentDescription = stringResource(R.string.travel_style_previous),
-                            tint = Coral,
+                            tint = Color.Black,
                             modifier = Modifier.size(64.dp),
                         )
                     }
@@ -78,14 +77,11 @@ fun TravelStyleCard(
                     Spacer(Modifier.width(72.dp))
                 }
                 Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
-                    style.iconRes?.let { icon ->
-                        Image(
-                            painter = painterResource(icon),
-                            contentDescription = null,
-                            modifier = Modifier.fillMaxHeight(),
-                            contentScale = ContentScale.Fit,
-                        )
-                    }
+                    AsyncImage(
+                        model = style.iconUri,
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxSize(),
+                    )
                 }
                 if (showArrows) {
                     IconButton(
@@ -95,7 +91,7 @@ fun TravelStyleCard(
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowRight,
                             contentDescription = stringResource(R.string.travel_style_next),
-                            tint = Coral,
+                            tint = Color.Black,
                             modifier = Modifier.size(64.dp),
                         )
                     }
