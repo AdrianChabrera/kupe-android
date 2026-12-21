@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import app.kupe.data.repository.UsersRepository
 import app.kupe.di.AppContainer
+import app.kupe.ui.auth.register.travel_interests_step.TravelInterestUi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,7 +15,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class TravelInterestsState(
-    val interests: List<app.kupe.ui.auth.TravelInterestUi> = emptyList(),
+    val interests: List<TravelInterestUi> = emptyList(),
     val loading: Boolean = true,
     val error: Boolean = false,
 )
@@ -30,9 +31,9 @@ class TravelInterestViewModel(private val repository: UsersRepository) : ViewMod
         viewModelScope.launch {
             repository.travelInterests().fold(
                 onSuccess = { list ->
-                    val interests = list.mapNotNull { _root_ide_package_.app.kupe.ui.auth.TravelInterestUi.fromCode(it) }.distinct().sortedBy { it.ordinal }
+                    val interests = list.mapNotNull { TravelInterestUi.fromCode(it) }.distinct().sortedBy { it.ordinal }
                     _state.update {
-                        _root_ide_package_.app.kupe.ui.auth.TravelInterestsState(
+                        TravelInterestsState(
                             interests = interests,
                             loading = false
                         )

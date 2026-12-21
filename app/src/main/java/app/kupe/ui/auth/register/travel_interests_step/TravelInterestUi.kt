@@ -1,13 +1,11 @@
-package app.kupe.ui.auth
+package app.kupe.ui.auth.register.travel_interests_step
 
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import app.kupe.R
 
 enum class TravelInterestUi(
     val code: String,
     @StringRes val nameRes: Int,
-    @DrawableRes val iconRes: Int? = null, // TODO: add illustrations
 ) {
     ARCHITECTURE("architecture", R.string.interest_architecture),
     ART("art", R.string.interest_art),
@@ -30,6 +28,9 @@ enum class TravelInterestUi(
     THEME_PARKS("theme_parks", R.string.interest_theme_parks),
     TOWNS("towns", R.string.interest_towns),
     TRADITIONS("traditions", R.string.interest_traditions);
+
+    val iconUri: String
+        get() = "file:///android_asset/travel-interests/$code.svg"
 
     companion object {
         fun fromCode(code: String): TravelInterestUi? = entries.firstOrNull { it.code == code }
