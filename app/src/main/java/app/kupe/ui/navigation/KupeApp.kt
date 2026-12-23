@@ -1,5 +1,7 @@
 package app.kupe.ui.navigation
 
+import app.kupe.ui.profile.edit.EditProfileViewModel
+import app.kupe.ui.profile.edit.EditProfileScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -61,6 +63,7 @@ object Routes {
     const val HOME = "home"
     const val TRIPS = "my-trips"
     const val PROFILE = "profile"
+    const val EDIT_PROFILE = "profile/edit"
     const val CREATE_TRIP = "trips/create"
     const val TRIP_ID_ARG = "tripId"
     const val TRIP_DETAIL = "trips/{$TRIP_ID_ARG}"
@@ -160,7 +163,22 @@ fun KupeApp(container: AppContainer) {
         }
         composable(Routes.PROFILE) {
             val vm: ProfileViewModel = viewModel(factory = ProfileViewModel.factory(container))
-            ProfileScreen(viewModel = vm, onNavigate = navigateMain)
+            ProfileScreen(
+                viewModel = vm,
+                onNavigate = navigateMain,
+                onEdit = { navController.navigate(Routes.EDIT_PROFILE) },
+            )
+        }
+        composable(Routes.EDIT_PROFILE) {
+            EditProfileScreen(
+                viewModel = viewModel(factory = EditProfileViewModel.factory(container)),
+                countrySearchViewModel = viewModel(factory = CountrySearchViewModel.factory(container)),
+                languageSearchViewModel = viewModel(factory = LanguageSearchViewModel.factory(container)),
+                stylesViewModel = viewModel(factory = TravelStyleViewModel.factory(container)),
+                interestsViewModel = viewModel(factory = TravelInterestViewModel.factory(container)),
+                onBack = { navController.popBackStack(Routes.PROFILE, inclusive = false) },
+                onNavigate = navigateMain,
+            )
         }
         composable(Routes.CREATE_TRIP) {
             val vm: CreateTripViewModel = viewModel(factory = CreateTripViewModel.factory(container))

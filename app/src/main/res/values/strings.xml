@@ -225,4 +225,8 @@
     <string name="style_planner_profile_subtitle">Planner profile subtitle (pending)</string>
     <string name="style_relaxer_profile_subtitle">Relaxer profile subtitle (pending)</string>
     <string name="style_improviser_profile_subtitle">Improviser profile subtitle (pending)</string>
+    <string name="edit_profile_save">Save changes</string>
+    <string name="edit_profile_none">None selected</string>
+    <string name="edit_profile_done">Done</string>
+    <string name="edit_profile_title">Edit profile</string>
 </resources>

@@ -229,4 +229,8 @@
         <string name="style_planner_profile_subtitle">Subtítulo de planificador en el perfil (pendiente)</string>
         <string name="style_relaxer_profile_subtitle">Subtítulo de relajado en el perfil (pendiente)</string>
         <string name="style_improviser_profile_subtitle">Subtítulo de improvisador en el perfil (pendiente)</string>
-    </resources>
+        <string name="edit_profile_save">Guardar cambios</string>
+        <string name="edit_profile_none">Sin seleccionar</string>
+        <string name="edit_profile_done">Listo</string>
+        <string name="edit_profile_title">Editar perfil</string>
+</resources>

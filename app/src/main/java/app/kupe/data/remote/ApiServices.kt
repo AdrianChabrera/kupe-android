@@ -1,5 +1,6 @@
 package app.kupe.data.remote
 
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -47,6 +48,9 @@ interface UsersApi {
 
     @GET("api/users/me/info")
     suspend fun profileInfo(): ProfileInfoResponse
+
+    @PUT("api/users/me")
+    suspend fun editProfile(@Body request: EditProfileRequest): Response<Unit>
 
     @GET("api/users/me/stats")
     suspend fun profileStats(): ProfileStatsResponse

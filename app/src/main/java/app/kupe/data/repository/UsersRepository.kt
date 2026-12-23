@@ -1,5 +1,7 @@
 package app.kupe.data.repository
 
+import app.kupe.data.remote.EditProfileRequest
+import retrofit2.HttpException
 import app.kupe.core.network.safeCall
 import app.kupe.data.remote.UsersApi
 import kotlinx.coroutines.sync.Mutex
@@ -11,6 +13,11 @@ class UsersRepository(private val api: UsersApi) {
     private var cachedInterests: List<String>? = null
 
     suspend fun profileInfo() = safeCall { api.profileInfo() }
+
+    suspend fun editProfile(request: EditProfileRequest) = safeCall {
+        val response = api.editProfile(request)
+        if (!response.isSuccessful) throw HttpException(response)
+    }
 
     suspend fun profileStats() = safeCall { api.profileStats() }
 

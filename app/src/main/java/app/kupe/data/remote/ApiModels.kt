@@ -247,6 +247,16 @@ data class ProfileInfoResponse(
 )
 
 @Serializable
+data class EditProfileRequest(
+    val username: String,
+    val bio: String,
+    val countryId: String?,
+    val travelStyleCode: String?,
+    val languageIds: List<String>,
+    val travelInterestCodes: List<String>,
+)
+
+@Serializable
 data class ProfileStatsResponse(
     val numberOfTrips: Int,
     val numberOfCountries: Int,

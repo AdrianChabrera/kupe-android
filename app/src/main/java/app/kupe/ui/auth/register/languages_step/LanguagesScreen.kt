@@ -1,5 +1,6 @@
 package app.kupe.ui.auth.register.languages_step
 
+import app.kupe.data.remote.Language
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -72,38 +73,7 @@ fun LanguagesScreen(
                 HintText(stringResource(R.string.languages_order_hint))
                 Spacer(Modifier.height(8.dp))
             }
-            val listState = rememberLazyListState()
-            val reorderableState = rememberReorderableLazyListState(listState) { from, to ->
-                viewModel.moveLanguage(from.index, to.index)
-            }
-            LazyColumn(
-                state = listState,
-                modifier = Modifier.fillMaxWidth().heightIn(max = 180.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                items(state.languages, key = { it.id }) { language ->
-                    ReorderableItem(reorderableState, key = language.id) { isDragging ->
-                        val elevation by animateDpAsState(if (isDragging) 8.dp else 0.dp, label = "languageDragElevation")
-                        val label = language.displayName(locale)
-                        SelectedItemRow(
-                            label = label,
-                            flagUrl = Flags.forLanguage(language.code),
-                            removeIcon = DeleteIcon,
-                            onRemove = { viewModel.removeLanguage(language) },
-                            modifier = Modifier.shadow(elevation, RoundedCornerShape(10.dp)),
-                            dragHandle = {
-                                IconButton(onClick = {}, modifier = Modifier.draggableHandle()) {
-                                    Icon(
-                                        Icons.Default.DragHandle,
-                                        contentDescription = stringResource(R.string.reorder_item, label),
-                                        tint = Coral,
-                                    )
-                                }
-                            },
-                        )
-                    }
-                }
-            }
+            LanguageReorderList(state.languages, viewModel::moveLanguage, viewModel::removeLanguage)
             Spacer(Modifier.height(12.dp))
         }
         if (limitReached) {
@@ -122,6 +92,47 @@ fun LanguagesScreen(
                 itemFlag = { Flags.forLanguage(it.code) },
                 modifier = Modifier.fillMaxWidth().weight(1f),
             )
+        }
+    }
+}
+
+@Composable
+fun LanguageReorderList(
+    languages: List<Language>,
+    onMove: (Int, Int) -> Unit,
+    onRemove: (Language) -> Unit,
+) {
+    val locale = currentLocale()
+    val listState = rememberLazyListState()
+    val reorderableState = rememberReorderableLazyListState(listState) { from, to ->
+        onMove(from.index, to.index)
+    }
+    LazyColumn(
+        state = listState,
+        modifier = Modifier.fillMaxWidth().heightIn(max = 180.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        items(languages, key = { it.id }) { language ->
+            ReorderableItem(reorderableState, key = language.id) { isDragging ->
+                val elevation by animateDpAsState(if (isDragging) 8.dp else 0.dp, label = "languageDragElevation")
+                val label = language.displayName(locale)
+                SelectedItemRow(
+                    label = label,
+                    flagUrl = Flags.forLanguage(language.code),
+                    removeIcon = DeleteIcon,
+                    onRemove = { onRemove(language) },
+                    modifier = Modifier.shadow(elevation, RoundedCornerShape(10.dp)),
+                    dragHandle = {
+                        IconButton(onClick = {}, modifier = Modifier.draggableHandle()) {
+                            Icon(
+                                Icons.Default.DragHandle,
+                                contentDescription = stringResource(R.string.reorder_item, label),
+                                tint = Coral,
+                            )
+                        }
+                    },
+                )
+            }
         }
     }
 }
