@@ -57,7 +57,7 @@ import app.kupe.ui.trips.list.LoadError
 import app.kupe.utils.formatDestinationDate
 
 @Composable
-fun ProfileScreen(viewModel: ProfileViewModel, onNavigate: (MainDestination) -> Unit, onEdit: () -> Unit) {
+fun ProfileScreen(viewModel: ProfileViewModel, onNavigate: (MainDestination) -> Unit, onEdit: () -> Unit, onCountrydex: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
@@ -79,8 +79,7 @@ fun ProfileScreen(viewModel: ProfileViewModel, onNavigate: (MainDestination) -> 
                     stats = stats,
                     bottomPadding = Modifier.padding(bottom = bottomPadding),
                     onEdit = onEdit,
-                    // TODO: open the Countrydex once it exists.
-                    onCountrydex = {},
+                    onCountrydex = onCountrydex,
                 )
 
                 state.isLoading -> CircularProgressIndicator(

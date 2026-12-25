@@ -54,6 +54,9 @@ interface UsersApi {
 
     @GET("api/users/me/stats")
     suspend fun profileStats(): ProfileStatsResponse
+
+    @GET("api/users/me/countrydex")
+    suspend fun countrydex(@Query("language") language: String?): List<CountrydexEntry>
 }
 
 interface TripsApi {

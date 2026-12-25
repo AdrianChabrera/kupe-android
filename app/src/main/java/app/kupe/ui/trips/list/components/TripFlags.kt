@@ -15,6 +15,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.kupe.data.remote.Flags
@@ -41,12 +42,12 @@ fun TripFlags(countryCodes: List<String>, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun FlagBubble(countryCode: String) {
+fun FlagBubble(countryCode: String, modifier: Modifier = Modifier, size: Dp = FLAG_SIZE) {
     val isNepal = countryCode.equals("NP", ignoreCase = true)
 
     Box(
-        modifier = Modifier
-            .size(FLAG_SIZE)
+        modifier = modifier
+            .size(size)
             .then(if (isNepal) Modifier else Modifier.clip(CircleShape)),
         contentAlignment = Alignment.Center,
     ) {

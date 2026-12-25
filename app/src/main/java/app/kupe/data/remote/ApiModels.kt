@@ -264,6 +264,19 @@ data class ProfileStatsResponse(
     val percentageOfWorldExplored: Double,
 )
 
+@Serializable
+data class CountrydexEntry(
+    val dexNumber: Int,
+    val countryId: String,
+    val iso2: String,
+    val name: String,
+    val capital: String? = null,
+    val continent: String? = null,
+    val population: Long? = null,
+    val currencyCode: String? = null,
+    val visited: Boolean,
+)
+
 object ErrorCodes {
     const val COUNTRY_NOT_FOUND = "COUNTRY_NOT_FOUND"
     const val EMAIL_ALREADY_EXISTS = "EMAIL_ALREADY_EXISTS"

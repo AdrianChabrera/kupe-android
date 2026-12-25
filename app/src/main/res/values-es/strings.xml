@@ -154,7 +154,7 @@
         <string name="photo_future_update">Subir fotos de perfil llegará en una actualización futura</string>
 
 
-            <!-- Registration step 6: country -->
+        <!-- Registration step 6: country -->
         <string name="country_title">El comienzo de todo</string>
         <string name="country_subtitle">¿Cuál es tu país?</string>
 
@@ -233,4 +233,21 @@
         <string name="edit_profile_none">Sin seleccionar</string>
         <string name="edit_profile_done">Listo</string>
         <string name="edit_profile_title">Editar perfil</string>
+        <string name="countrydex_visited">%1$d de %2$d visitados</string>
+        <string name="countrydex_capital">Capital</string>
+        <string name="countrydex_continent">Continente</string>
+        <string name="countrydex_population">Población</string>
+        <string name="countrydex_currency">Moneda</string>
+        <string name="countrydex_stamps">Tus sellos</string>
+        <string name="countrydex_stamps_soon">Próximamente</string>
+        <string name="countrydex_unexplored">Todavía no has explorado este país</string>
+        <string name="countrydex_expand">Desplegar ficha</string>
+        <string name="countrydex_collapse">Plegar ficha</string>
+        <string name="countrydex_continent_af">África</string>
+        <string name="countrydex_continent_an">Antártida</string>
+        <string name="countrydex_continent_as">Asia</string>
+        <string name="countrydex_continent_eu">Europa</string>
+        <string name="countrydex_continent_na">América del Norte</string>
+        <string name="countrydex_continent_oc">Oceanía</string>
+        <string name="countrydex_continent_sa">América del Sur</string>
 </resources>

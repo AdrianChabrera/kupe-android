@@ -29,8 +29,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.kupe.R
 import app.kupe.ui.theme.Blush
+import app.kupe.ui.theme.FieldSurface
 import app.kupe.ui.theme.Ink
-import app.kupe.ui.theme.Rose50
 
 val MainNavigationBarClearance = 96.dp
 
@@ -50,6 +50,7 @@ fun MainScaffold(
     current: MainDestination,
     onNavigate: (MainDestination) -> Unit,
     modifier: Modifier = Modifier,
+    onReselect: () -> Unit = {},
     content: @Composable BoxScope.() -> Unit,
 ) {
     Box(modifier = modifier.fillMaxSize()) {
@@ -57,6 +58,7 @@ fun MainScaffold(
         KupeNavigationBar(
             current = current,
             onNavigate = onNavigate,
+            onReselect = onReselect,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
@@ -70,11 +72,12 @@ fun KupeNavigationBar(
     current: MainDestination,
     onNavigate: (MainDestination) -> Unit,
     modifier: Modifier = Modifier,
+    onReselect: () -> Unit = {},
 ) {
     Surface(
         modifier = modifier,
         shape = CircleShape,
-        color = Rose50,
+        color = FieldSurface,
         shadowElevation = 8.dp,
     ) {
         Row(
@@ -86,7 +89,7 @@ fun KupeNavigationBar(
                 NavBarItem(
                     destination = destination,
                     selected = destination == current,
-                    onClick = { if (destination != current) onNavigate(destination) },
+                    onClick = { if (destination != current) onNavigate(destination) else onReselect() },
                 )
             }
         }
@@ -99,7 +102,7 @@ private fun NavBarItem(destination: MainDestination, selected: Boolean, onClick:
         modifier = Modifier
             .size(48.dp)
             .clip(CircleShape)
-            .background(if (selected) Blush else Rose50)
+            .background(if (selected) Blush else FieldSurface)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

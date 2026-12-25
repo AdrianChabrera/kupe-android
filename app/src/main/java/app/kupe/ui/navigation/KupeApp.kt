@@ -25,6 +25,8 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import app.kupe.di.AppContainer
+import app.kupe.ui.countrydex.CountrydexScreen
+import app.kupe.ui.countrydex.CountrydexViewModel
 import app.kupe.ui.profile.ProfileScreen
 import app.kupe.ui.profile.ProfileViewModel
 import app.kupe.ui.trips.list.TripsScreen
@@ -64,6 +66,7 @@ object Routes {
     const val TRIPS = "my-trips"
     const val PROFILE = "profile"
     const val EDIT_PROFILE = "profile/edit"
+    const val COUNTRYDEX = "profile/countrydex"
     const val CREATE_TRIP = "trips/create"
     const val TRIP_ID_ARG = "tripId"
     const val TRIP_DETAIL = "trips/{$TRIP_ID_ARG}"
@@ -167,6 +170,14 @@ fun KupeApp(container: AppContainer) {
                 viewModel = vm,
                 onNavigate = navigateMain,
                 onEdit = { navController.navigate(Routes.EDIT_PROFILE) },
+                onCountrydex = { navController.navigate(Routes.COUNTRYDEX) { launchSingleTop = true } },
+            )
+        }
+        composable(Routes.COUNTRYDEX) {
+            CountrydexScreen(
+                viewModel = viewModel(factory = CountrydexViewModel.factory(container)),
+                onNavigate = navigateMain,
+                onBackToProfile = { navController.popBackStack(Routes.PROFILE, inclusive = false) },
             )
         }
         composable(Routes.EDIT_PROFILE) {

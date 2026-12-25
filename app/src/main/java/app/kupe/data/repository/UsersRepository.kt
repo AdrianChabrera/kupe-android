@@ -21,6 +21,8 @@ class UsersRepository(private val api: UsersApi) {
 
     suspend fun profileStats() = safeCall { api.profileStats() }
 
+    suspend fun countrydex(language: String?) = safeCall { api.countrydex(language) }
+
     suspend fun travelStyles(): Result<List<String>> = lock.withLock {
         cachedStyles?.let { Result.success(it) }
             ?: safeCall { api.travelStyles() }.onSuccess { cachedStyles = it }

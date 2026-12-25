@@ -229,4 +229,21 @@
     <string name="edit_profile_none">None selected</string>
     <string name="edit_profile_done">Done</string>
     <string name="edit_profile_title">Edit profile</string>
+    <string name="countrydex_visited">%1$d of %2$d visited</string>
+    <string name="countrydex_capital">Capital</string>
+    <string name="countrydex_continent">Continent</string>
+    <string name="countrydex_population">Population</string>
+    <string name="countrydex_currency">Currency</string>
+    <string name="countrydex_stamps">Your stamps</string>
+    <string name="countrydex_stamps_soon">Coming soon</string>
+    <string name="countrydex_unexplored">You haven\'t explored this country yet</string>
+    <string name="countrydex_expand">Expand details</string>
+    <string name="countrydex_collapse">Collapse details</string>
+    <string name="countrydex_continent_af">Africa</string>
+    <string name="countrydex_continent_an">Antarctica</string>
+    <string name="countrydex_continent_as">Asia</string>
+    <string name="countrydex_continent_eu">Europe</string>
+    <string name="countrydex_continent_na">North America</string>
+    <string name="countrydex_continent_oc">Oceania</string>
+    <string name="countrydex_continent_sa">South America</string>
 </resources>
